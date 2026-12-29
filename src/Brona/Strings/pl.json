@@ -26,6 +26,15 @@
   "S.Home.GoDefault": "Ustaw jako domyślną",
   "S.Home.TryIt": "Wypróbuj",
   "S.Home.Preview": "Podgląd okna",
+  "S.Home.HowTo": "Jak używać",
+  "S.Home.HowClick": "Kliknij ikonę przeglądarki",
+  "S.Home.HowClickHint": "Link otworzy się właśnie w niej. Kliknij poza oknem, aby anulować",
+  "S.Home.KeyLeft": "Kliknięcie",
+  "S.Home.HowKeys": "Naciśnij cyfrę",
+  "S.Home.HowKeysHint": "Cyfry odpowiadają kolejności w oknie. Działają też strzałki i Enter",
+  "S.Home.HowPrivate": "Prawy przycisk otwiera prywatnie",
+  "S.Home.HowPrivateHint": "Albo przytrzymaj Shift i naciśnij cyfrę",
+  "S.Home.KeyRight": "Prawy przycisk",
   "S.Status.Ready.Title": "Wszystko gotowe",
   "S.Status.Ready.Desc": "Kliknij dowolny link, a na środku ekranu pojawi się wybór przeglądarki.",
   "S.Status.Pending.Title": "Jeszcze jeden krok",
@@ -80,6 +89,7 @@
   "S.Reg.LinkType": "Link Brona",
   "S.Reg.HtmlType": "Strona internetowa Brona",
 
+  "S.Link.Careful": "Możliwe oszustwo",
   "S.Link.Punycode": "Domena międzynarodowa (punycode) - może podszywać się pod inną stronę",
   "S.Link.Mixed": "Domena miesza różne alfabety - częsta sztuczka podszywania się",
   "S.Link.Ip": "Adres to surowy adres IP, a nie nazwa strony",
@@ -93,7 +103,7 @@
   "S.Qr.TooLong": "Ten link jest za długi na kod QR",
 
   "S.Rules.Title": "Reguły",
-  "S.Rules.Hint": "Pasujące linki otwierają się od razu w wybranej przeglądarce, bez okna wyboru. Obowiązuje pierwsza pasująca reguła. Przytrzymaj Shift, klikając link, aby pominąć reguły.",
+  "S.Rules.Hint": "Pasujące linki otwierają się od razu w wybranej przeglądarce, bez okna wyboru. Obowiązuje pierwsza pasująca reguła.",
   "S.Rules.List": "Twoje reguły",
   "S.Rules.Empty": "Brak reguł. Dodaj regułę poniżej lub zaznacz w oknie „Zapamiętaj mój wybór dla tej witryny”.",
   "S.Rules.Add": "Dodaj regułę",
@@ -124,5 +134,12 @@
   "S.Features.QrHint": "Pokaż kod QR linku w oknie, aby otworzyć go na telefonie",
   "S.Features.ClearUsage": "Historia użycia",
   "S.Features.ClearUsageHint": "Używana do sortowania i „Zapamiętaj ostatni wybór”",
-  "S.Features.ClearUsageButton": "Wyczyść"
+  "S.Features.ClearUsageButton": "Wyczyść",
+  "S.Rules.Reopen": "Wybierz ponownie",
+  "S.Rules.ReopenHint": "Zapamiętane witryny otwierają się od razu. Przytrzymaj ten klawisz, klikając link, aby wybrać ponownie",
+  "S.Rules.ReopenPress": "Naciśnij klawisz",
+  "S.Rules.ReopenBad": "Nie można go użyć",
+  "S.Picker.RememberNote": "{0} + kliknięcie: wybierz ponownie",
+  "S.Picker.Remembered": "Zapamiętano: otwiera {0}",
+  "S.Picker.Forget": "Zapomnij"
 }

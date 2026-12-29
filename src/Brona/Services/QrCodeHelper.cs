@@ -9,9 +9,6 @@ namespace Brona.Services;
 /// </summary>
 public static class QrCodeHelper
 {
-    // 二维码四周的空白（单位：模块），标准要求至少 4
-    private const int QuietZone = 4;
-
     /// <summary>生成二维码图片；内容过长无法编码时返回 null</summary>
     public static ImageSource? Create(string text)
     {
@@ -19,7 +16,7 @@ public static class QrCodeHelper
         {
             using var generator = new QRCodeGenerator();
             using var data = generator.CreateQrCode(text, QRCodeGenerator.ECCLevel.M);
-            var matrix = data.ModuleMatrix;
+            var matrix = data.ModuleMatrix; // 四周已带 4 格空白（标准要求的宽度），不用再加
             int size = matrix.Count;
 
             // 所有深色模块合成一个几何体，比逐个控件轻量得多
@@ -35,16 +32,15 @@ public static class QrCodeHelper
                         if (!matrix[y][x]) { x++; continue; }
                         int start = x;
                         while (x < size && matrix[y][x]) x++;
-                        AddRect(ctx, start + QuietZone, y + QuietZone, x - start, 1);
+                        AddRect(ctx, start, y, x - start, 1);
                     }
                 }
             }
             dark.Freeze();
 
-            int total = size + QuietZone * 2;
             var group = new DrawingGroup();
             // 白底（含空白边）+ 黑色模块：无论深浅主题都保证可扫描
-            group.Children.Add(new GeometryDrawing(Brushes.White, null, new RectangleGeometry(new Rect(0, 0, total, total))));
+            group.Children.Add(new GeometryDrawing(Brushes.White, null, new RectangleGeometry(new Rect(0, 0, size, size))));
             group.Children.Add(new GeometryDrawing(Brushes.Black, null, dark));
             var image = new DrawingImage(group);
             image.Freeze();

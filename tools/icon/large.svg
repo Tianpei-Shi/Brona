@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256">
+<defs>
+<linearGradient id="a1" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="62"><stop offset="0" stop-color="#607CF0" stop-opacity="1"/><stop offset="1" stop-color="#2F47BA" stop-opacity="1"/></linearGradient>
+<radialGradient id="a2" gradientUnits="userSpaceOnUse" cx="16.64" cy="-2.56" r="60.8"><stop stop-color="#fff" stop-opacity="0.1"/><stop offset=".72" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="a3" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="62"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="0.3" stop-color="#fff" stop-opacity="0.1"/><stop offset="1" stop-color="#fff" stop-opacity="0.06"/></linearGradient>
+<filter id="a4" x="-50%" y="-50%" width="200%" height="210%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.9" flood-color="#0B1444" flood-opacity="0.34"/></filter>
+<filter id="a5" x="-50%" y="-50%" width="200%" height="210%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0B1444" flood-opacity="0.42"/></filter>
+<linearGradient id="a6" gradientUnits="userSpaceOnUse" x1="22" y1="11" x2="52" y2="36"><stop offset="0" stop-color="#fff" stop-opacity="0.36"/><stop offset="1" stop-color="#fff" stop-opacity="0.12"/></linearGradient>
+<linearGradient id="a7" gradientUnits="userSpaceOnUse" x1="22" y1="11" x2="52" y2="36"><stop offset="0" stop-color="#fff" stop-opacity="0.75"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.22"/><stop offset="1" stop-color="#fff" stop-opacity="0.3"/></linearGradient>
+<linearGradient id="a8" gradientUnits="userSpaceOnUse" x1="12" y1="24" x2="44" y2="47"><stop offset="0" stop-color="#fff" stop-opacity="0.5"/><stop offset="1" stop-color="#fff" stop-opacity="0.22"/></linearGradient>
+<linearGradient id="a9" gradientUnits="userSpaceOnUse" x1="12" y1="17" x2="44" y2="26"><stop offset="0" stop-color="#fff" stop-opacity="0.78"/><stop offset="1" stop-color="#fff" stop-opacity="0.52"/></linearGradient>
+<linearGradient id="a10" gradientUnits="userSpaceOnUse" x1="12" y1="17" x2="44" y2="47"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="0.45" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0.45"/></linearGradient>
+<linearGradient id="a11" gradientUnits="userSpaceOnUse" x1="28" y1="28" x2="50" y2="54"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#E3E9FC" stop-opacity="1"/></linearGradient>
+</defs>
+<rect x="2" y="2" width="60" height="60" rx="15" fill="url(#a1)"/>
+<rect x="2" y="2" width="60" height="60" rx="15" fill="url(#a2)"/>
+<rect x="21.5" y="11" width="30.5" height="25.5" rx="5.6" fill="url(#a6)"/>
+<rect x="21.9" y="11.4" width="29.7" height="24.7" rx="5.2" fill="none" stroke="url(#a7)" stroke-width=".8"/>
+<rect x="11" y="17.5" width="34" height="29" rx="6" fill="#4f6ade" filter="url(#a4)"/>
+<rect x="11" y="17.5" width="34" height="29" rx="6" fill="url(#a8)"/>
+<path d="M11,26.3 V23.5 A6,6 0 0 1 17,17.5 H39 A6,6 0 0 1 45,23.5 V26.3 Z" fill="url(#a9)"/>
+<g fill="#3d56c9">
+<circle cx="16.9" cy="21.95" r="1.45"/>
+<circle cx="21.4" cy="21.95" r="1.45"/>
+<circle cx="25.9" cy="21.95" r="1.45"/></g>
+<rect x="11.4" y="17.9" width="33.2" height="28.2" rx="5.6" fill="none" stroke="url(#a10)" stroke-width=".8"/>
+<path d="M28.2,28L52.822,36.967L42.312,42.112L37.167,52.623Z" fill="#fff" stroke="#fff" stroke-width="3.6" stroke-linejoin="round" filter="url(#a5)"/>
+<path d="M28.2,28L52.822,36.967L42.312,42.112L37.167,52.623Z" fill="url(#a11)" stroke="url(#a11)" stroke-width="3.6" stroke-linejoin="round"/>
+<rect x="2.4" y="2.4" width="59.2" height="59.2" rx="14.6" fill="none" stroke="url(#a3)" stroke-width="0.8"/>
+</svg>

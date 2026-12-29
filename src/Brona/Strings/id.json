@@ -26,6 +26,15 @@
   "S.Home.GoDefault": "Jadikan default",
   "S.Home.TryIt": "Coba",
   "S.Home.Preview": "Pratinjau jendela",
+  "S.Home.HowTo": "Cara pakai",
+  "S.Home.HowClick": "Klik ikon browser",
+  "S.Home.HowClickHint": "Tautan dibuka di sana. Klik di luar jendela untuk membatalkan",
+  "S.Home.KeyLeft": "Klik",
+  "S.Home.HowKeys": "Tekan tombol angka",
+  "S.Home.HowKeysHint": "Angka mengikuti urutan di popup. Tombol panah dan Enter juga bisa",
+  "S.Home.HowPrivate": "Klik kanan untuk membuka secara pribadi",
+  "S.Home.HowPrivateHint": "Atau tahan Shift lalu tekan angka",
+  "S.Home.KeyRight": "Klik kanan",
   "S.Status.Ready.Title": "Semua siap",
   "S.Status.Ready.Desc": "Klik tautan apa pun dan pemilih browser akan muncul di tengah layar.",
   "S.Status.Pending.Title": "Satu langkah lagi",
@@ -80,6 +89,7 @@
   "S.Reg.LinkType": "Tautan Brona",
   "S.Reg.HtmlType": "Halaman web Brona",
 
+  "S.Link.Careful": "Mungkin palsu",
   "S.Link.Punycode": "Domain internasional (punycode) - bisa meniru situs lain",
   "S.Link.Mixed": "Domain mencampur aksara berbeda - trik umum untuk meniru situs",
   "S.Link.Ip": "Alamat berupa IP, bukan nama situs",
@@ -93,7 +103,7 @@
   "S.Qr.TooLong": "Tautan ini terlalu panjang untuk kode QR",
 
   "S.Rules.Title": "Aturan",
-  "S.Rules.Hint": "Tautan yang cocok langsung dibuka di browser pilihan tanpa popup. Aturan pertama yang cocok yang berlaku. Tahan Shift saat mengeklik tautan untuk melewati aturan.",
+  "S.Rules.Hint": "Tautan yang cocok langsung dibuka di browser pilihan tanpa popup. Aturan pertama yang cocok yang berlaku.",
   "S.Rules.List": "Aturan Anda",
   "S.Rules.Empty": "Belum ada aturan. Tambahkan di bawah, atau centang \"Ingat pilihan saya untuk situs ini\" di popup.",
   "S.Rules.Add": "Tambah aturan",
@@ -124,5 +134,12 @@
   "S.Features.QrHint": "Tampilkan kode QR tautan di popup untuk dibuka di ponsel",
   "S.Features.ClearUsage": "Riwayat penggunaan",
   "S.Features.ClearUsageHint": "Dipakai untuk pengurutan dan \"Ingat pilihan terakhir\"",
-  "S.Features.ClearUsageButton": "Hapus"
+  "S.Features.ClearUsageButton": "Hapus",
+  "S.Rules.Reopen": "Pilih lagi",
+  "S.Rules.ReopenHint": "Situs yang diingat langsung dibuka. Tahan tombol ini saat mengeklik tautan untuk memilih lagi",
+  "S.Rules.ReopenPress": "Tekan sebuah tombol",
+  "S.Rules.ReopenBad": "Tidak bisa dipakai",
+  "S.Picker.RememberNote": "{0} + klik untuk memilih lagi",
+  "S.Picker.Remembered": "Diingat: dibuka di {0}",
+  "S.Picker.Forget": "Lupakan"
 }

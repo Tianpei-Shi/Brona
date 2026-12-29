@@ -26,12 +26,12 @@
 
 - **点链接先选浏览器**：Windows 原生程序（C# / WPF / .NET 10），约 0.6 秒弹出，选完立即退出，不常驻后台。
 - **随时取消**：「取消」按钮、`Esc`、点弹窗外部都会直接关闭，不打开任何浏览器；弹窗刚出现的 0.3 秒内忽略鼠标点击，防止双击链接误触。
-- **无痕模式**：每个浏览器下方有「无痕」按钮；也可以设置为 **右键 / Ctrl + 左键 / Shift + 左键** 无痕打开，键盘 `Shift + 数字` 始终为无痕。自动识别 Edge（`--inprivate`）、Firefox 系（`-private-window`）、Opera（`--private`）、Chromium 内核（`--incognito`）。
+- **无痕模式**：默认隐藏浏览器下方的「无痕」按钮，可在「个性化 → 无痕模式」中开启；已有配置保留原来的显示选择。**右键**始终无痕打开，也可以增加 **Ctrl + 左键 / Shift + 左键**，键盘 `Shift + 数字` 始终为无痕。自动识别 Edge（`--inprivate`）、Firefox 系（`-private-window`）、Opera（`--private`）、Chromium 内核（`--incognito`）。
 - **浏览器由你决定**：自动检测已安装的浏览器作为候选，可手动添加任意浏览器 exe，**拖拽排序**，顺序即数字快捷键。
-- **网址规则**（可开关）：按 **域名 / 通配符 / 正则** 自动用指定浏览器（可选无痕）打开，命中后不再弹窗；弹窗里勾选「记住此网站的选择」即可一键生成规则，点链接时按住 `Shift` 可临时跳过规则。
+- **网址规则**（可开关）：按 **域名 / 通配符 / 正则** 自动用指定浏览器（可选无痕）打开，命中后不再弹窗；弹窗里勾选「记住此网站的选择」即可一键生成规则。记住之后，按住 `Shift` 点链接会重新弹窗，可以临时换一个浏览器，也可以点「不再记住」；这个键能在「规则」页自己填，如 `Ctrl`、`Alt`、`Ctrl + Alt`、`F8`。
 - **浏览器多用户配置**（可开关）：自动读取 Chrome / Edge / Brave / Vivaldi 的多个用户配置和 Firefox 的配置文件，在「浏览器」页作为独立选项添加（如「Chrome · 工作」）。
 - **按使用频率排序 / 记住上次选择**（均可选）：弹窗中常用的浏览器排在前面，数字快捷键跟随显示顺序；也可以让上次用的浏览器默认选中，直接按 `Enter`；设置里可一键清除使用记录。
-- **链接安全检查与二维码**（可开关）：纯本地检查，不联网——提醒 punycode / 混合文字域名、纯 IP、未加密 http、带 `@` 的用户信息、非默认端口、超长链接、常见短链；弹窗标题栏有二维码按钮，手机扫码即可打开链接。
+- **链接安全检查与二维码**（可开关）：纯本地检查，不联网——提醒 punycode / 混合文字域名、纯 IP、未加密 http、带 `@` 的用户信息、非默认端口、超长链接、常见短链；用其他文字冒充英文字母的域名（如 `xn--pple-43d.com` 冒充 `apple.com`）和带 `@` 的链接会直接写明「可能是假网址」；弹窗标题栏有二维码按钮，手机扫码即可打开链接。
 - **个性化**：浏览器间距、图标大小可调；跟随系统深浅色。
 - **40 种界面语言**：跟随系统或手动切换，立即生效；阿拉伯语、希伯来语、波斯语、乌尔都语自动从右到左排版。
 - **安全**：只接受 `http` / `https` 链接和本地网页文件，拒绝 `javascript:` 等协议；链接规范化转义后再交给浏览器，无法注入命令行参数；只写当前用户注册表，无需管理员权限。
@@ -110,6 +110,7 @@ src/Brona/
 ├─ App.xaml(.cs)                 入口：带链接参数显示选择弹窗，否则显示设置窗口
 ├─ Views/PickerWindow            选择弹窗
 ├─ Views/SettingsWindow          设置窗口（概览 / 浏览器 / 规则 / 功能 / 个性化 / 关于）
+├─ Views/SettingRow              设置页的一行：图标、标题、说明和右侧控件
 ├─ Models/AppConfig              用户配置（含各功能开关）
 ├─ Models/UrlRule                网址规则（域名 / 通配符 / 正则）
 ├─ Services/BrowserDetector      自动检测浏览器与多用户配置、识别无痕参数
@@ -121,9 +122,11 @@ src/Brona/
 ├─ Services/ConfigStore          用户配置读写
 ├─ Services/RegistrationService  注册 / 取消注册为系统浏览器
 ├─ Services/Loc                  多语言
+├─ Assets/                       程序图标
 ├─ Strings/                      40 种语言文件
 └─ Themes/                       浅色 / 深色配色与控件样式
-tools/make-icon.ps1              生成程序图标
+tools/icon/                      程序图标原图（SVG，16～40 各有专用小图）
+tools/make-icon.ps1              用原图生成程序图标（需要系统自带的 Edge）
 install.ps1                      一键编译、安装、注册
 ```
 
@@ -141,12 +144,12 @@ install.ps1                      一键编译、安装、注册
 
 - Native and fast (C# / WPF / .NET 10), exits right after you choose
 - Cancel with the button, `Esc`, or by clicking outside
-- Private mode: a Private button under each browser, or right-click / Ctrl+click / Shift+click (configurable); `Shift + number` always opens privately
+- Private mode: Private buttons are hidden by default and can be enabled in personalization settings (existing preferences are preserved); right-click and `Shift + number` always open privately, with optional Ctrl+click / Shift+click
 - Auto-detects installed browsers, add any browser manually, drag to reorder
-- URL rules (optional): open links from a domain / wildcard / regex straight in a chosen browser, or tick "Remember my choice for this site" in the popup; hold Shift while clicking a link to skip rules
+- URL rules (optional): open links from a domain / wildcard / regex straight in a chosen browser, or tick "Remember my choice for this site" in the popup; hold Shift while clicking a link to choose again or to forget the site (set your own key, such as `Ctrl + Alt` or `F8`, on the Rules page)
 - Browser profiles (optional): Chrome / Edge / Brave / Vivaldi profiles and Firefox profiles show up as separate choices
 - Sort by usage and remember the last choice (both optional)
-- Link safety check and QR code (optional): local-only heuristics (punycode, raw IP, plain http, userinfo, odd ports, very long URLs, short-link services) with no network access, plus a QR button to open the link on your phone
+- Link safety check and QR code (optional): local-only heuristics (punycode, raw IP, plain http, userinfo, odd ports, very long URLs, short-link services) with no network access; look-alike domains and links with userinfo are labelled "May be fake"; a QR button opens the link on your phone
 - Adjustable spacing and icon size, light/dark theme
 - 40 interface languages with right-to-left support
 - Safe: only `http`/`https` links and local web pages; per-user registration, no admin rights; no caches

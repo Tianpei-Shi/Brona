@@ -26,6 +26,15 @@
   "S.Home.GoDefault": "Definir como padrão",
   "S.Home.TryIt": "Experimente",
   "S.Home.Preview": "Pré-visualizar janela",
+  "S.Home.HowTo": "Como usar",
+  "S.Home.HowClick": "Clique no ícone de um navegador",
+  "S.Home.HowClickHint": "O link abre nele. Clique fora da janela para cancelar",
+  "S.Home.KeyLeft": "Clique",
+  "S.Home.HowKeys": "Pressione um número",
+  "S.Home.HowKeysHint": "Os números seguem a ordem da janela. As setas e Enter também funcionam",
+  "S.Home.HowPrivate": "Clique direito abre em janela privada",
+  "S.Home.HowPrivateHint": "Ou segure Shift e pressione um número",
+  "S.Home.KeyRight": "Clique direito",
   "S.Status.Ready.Title": "Tudo pronto",
   "S.Status.Ready.Desc": "Clique em qualquer link e um seletor de navegador aparecerá no centro da tela.",
   "S.Status.Pending.Title": "Falta um passo",
@@ -80,6 +89,7 @@
   "S.Reg.LinkType": "Link do Brona",
   "S.Reg.HtmlType": "Página web do Brona",
 
+  "S.Link.Careful": "Pode ser falso",
   "S.Link.Punycode": "Domínio internacional (punycode) - pode imitar outro site",
   "S.Link.Mixed": "O domínio mistura alfabetos diferentes - truque comum para imitar sites",
   "S.Link.Ip": "O endereço é um IP, não o nome de um site",
@@ -93,7 +103,7 @@
   "S.Qr.TooLong": "Este link é longo demais para um código QR",
 
   "S.Rules.Title": "Regras",
-  "S.Rules.Hint": "Links correspondentes abrem direto no navegador escolhido, sem janela. Vale a primeira regra que corresponder. Mantenha Shift ao clicar num link para ignorar as regras.",
+  "S.Rules.Hint": "Links correspondentes abrem direto no navegador escolhido, sem janela. Vale a primeira regra que corresponder.",
   "S.Rules.List": "Suas regras",
   "S.Rules.Empty": "Nenhuma regra ainda. Adicione uma abaixo ou marque \"Lembrar minha escolha para este site\" na janela.",
   "S.Rules.Add": "Adicionar uma regra",
@@ -124,5 +134,12 @@
   "S.Features.QrHint": "Mostra o código QR do link na janela para abrir no celular",
   "S.Features.ClearUsage": "Histórico de uso",
   "S.Features.ClearUsageHint": "Usado para ordenar e para \"Lembrar a última escolha\"",
-  "S.Features.ClearUsageButton": "Limpar"
+  "S.Features.ClearUsageButton": "Limpar",
+  "S.Rules.Reopen": "Escolher de novo",
+  "S.Rules.ReopenHint": "Sites lembrados abrem direto. Mantenha esta tecla ao clicar num link para escolher de novo",
+  "S.Rules.ReopenPress": "Pressione uma tecla",
+  "S.Rules.ReopenBad": "Essa tecla não serve",
+  "S.Picker.RememberNote": "{0} + clique para escolher de novo",
+  "S.Picker.Remembered": "Lembrado: abre no {0}",
+  "S.Picker.Forget": "Esquecer"
 }

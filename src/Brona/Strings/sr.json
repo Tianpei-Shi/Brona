@@ -26,6 +26,15 @@
   "S.Home.GoDefault": "Postavi kao podrazumevano",
   "S.Home.TryIt": "Isprobajte",
   "S.Home.Preview": "Pregled prozora",
+  "S.Home.HowTo": "Kako se koristi",
+  "S.Home.HowClick": "Kliknite na ikonu pregledača",
+  "S.Home.HowClickHint": "Link se otvara u njemu. Za otkazivanje kliknite van prozora",
+  "S.Home.KeyLeft": "Klik",
+  "S.Home.HowKeys": "Pritisnite broj",
+  "S.Home.HowKeysHint": "Brojevi prate redosled u prozoru. Rade i strelice i Enter",
+  "S.Home.HowPrivate": "Desni klik otvara privatno",
+  "S.Home.HowPrivateHint": "Ili držite Shift i pritisnite broj",
+  "S.Home.KeyRight": "Desni klik",
   "S.Status.Ready.Title": "Sve je spremno",
   "S.Status.Ready.Desc": "Kliknite na bilo koju vezu i na sredini ekrana pojaviće se izbor pregledača.",
   "S.Status.Pending.Title": "Još jedan korak",
@@ -80,6 +89,7 @@
   "S.Reg.LinkType": "Brona veza",
   "S.Reg.HtmlType": "Brona veb-stranica",
 
+  "S.Link.Careful": "Možda je lažan",
   "S.Link.Punycode": "Međunarodni domen (punycode) - može imitirati drugi sajt",
   "S.Link.Mixed": "Domen meša različita pisma - uobičajen trik imitiranja",
   "S.Link.Ip": "Adresa je goli IP, a ne naziv sajta",
@@ -93,7 +103,7 @@
   "S.Qr.TooLong": "Link je predugačak za QR kôd",
 
   "S.Rules.Title": "Pravila",
-  "S.Rules.Hint": "Linkovi koji odgovaraju otvaraju se direktno u izabranom pregledaču, bez iskačućeg prozora. Važi prvo pravilo koje odgovara. Držite Shift dok kliknete na link da preskočite pravila.",
+  "S.Rules.Hint": "Linkovi koji odgovaraju otvaraju se direktno u izabranom pregledaču, bez iskačućeg prozora. Važi prvo pravilo koje odgovara.",
   "S.Rules.List": "Vaša pravila",
   "S.Rules.Empty": "Još nema pravila. Dodajte ga ispod ili označite „Zapamti moj izbor za ovaj sajt” u prozoru.",
   "S.Rules.Add": "Dodaj pravilo",
@@ -124,5 +134,12 @@
   "S.Features.QrHint": "Prikaži QR kôd linka u prozoru da ga otvorite na telefonu",
   "S.Features.ClearUsage": "Istorija korišćenja",
   "S.Features.ClearUsageHint": "Koristi se za sortiranje i „Zapamti poslednji izbor”",
-  "S.Features.ClearUsageButton": "Obriši"
+  "S.Features.ClearUsageButton": "Obriši",
+  "S.Rules.Reopen": "Izaberi ponovo",
+  "S.Rules.ReopenHint": "Zapamćeni sajtovi se otvaraju direktno. Držite ovaj taster dok klikćete na link da ponovo izaberete",
+  "S.Rules.ReopenPress": "Pritisnite taster",
+  "S.Rules.ReopenBad": "Taj taster ne može",
+  "S.Picker.RememberNote": "{0} + klik za ponovni izbor",
+  "S.Picker.Remembered": "Zapamćeno: otvara {0}",
+  "S.Picker.Forget": "Zaboravi"
 }

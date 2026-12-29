@@ -26,6 +26,15 @@
   "S.Home.GoDefault": "Đặt làm mặc định",
   "S.Home.TryIt": "Dùng thử",
   "S.Home.Preview": "Xem trước cửa sổ",
+  "S.Home.HowTo": "Cách dùng",
+  "S.Home.HowClick": "Nhấp biểu tượng trình duyệt",
+  "S.Home.HowClickHint": "Liên kết sẽ mở ở đó. Nhấp ra ngoài cửa sổ để hủy",
+  "S.Home.KeyLeft": "Nhấp",
+  "S.Home.HowKeys": "Nhấn phím số",
+  "S.Home.HowKeysHint": "Số theo đúng thứ tự trong cửa sổ. Phím mũi tên và Enter cũng dùng được",
+  "S.Home.HowPrivate": "Nhấp chuột phải để mở ẩn danh",
+  "S.Home.HowPrivateHint": "Hoặc giữ Shift và nhấn phím số",
+  "S.Home.KeyRight": "Chuột phải",
   "S.Status.Ready.Title": "Đã sẵn sàng",
   "S.Status.Ready.Desc": "Nhấp vào bất kỳ liên kết nào, cửa sổ chọn trình duyệt sẽ hiện ở giữa màn hình.",
   "S.Status.Pending.Title": "Còn một bước",
@@ -80,6 +89,7 @@
   "S.Reg.LinkType": "Liên kết Brona",
   "S.Reg.HtmlType": "Trang web Brona",
 
+  "S.Link.Careful": "Có thể là giả",
   "S.Link.Punycode": "Tên miền quốc tế (punycode) - có thể giả mạo trang khác",
   "S.Link.Mixed": "Tên miền trộn lẫn nhiều bảng chữ cái - chiêu giả mạo phổ biến",
   "S.Link.Ip": "Địa chỉ là IP thuần, không phải tên trang web",
@@ -93,7 +103,7 @@
   "S.Qr.TooLong": "Liên kết này quá dài để tạo mã QR",
 
   "S.Rules.Title": "Quy tắc",
-  "S.Rules.Hint": "Liên kết khớp quy tắc sẽ mở thẳng bằng trình duyệt đã chọn, không hiện cửa sổ chọn. Quy tắc khớp đầu tiên được áp dụng. Giữ Shift khi nhấp liên kết để bỏ qua quy tắc.",
+  "S.Rules.Hint": "Liên kết khớp quy tắc sẽ mở thẳng bằng trình duyệt đã chọn, không hiện cửa sổ chọn. Quy tắc khớp đầu tiên được áp dụng.",
   "S.Rules.List": "Quy tắc của bạn",
   "S.Rules.Empty": "Chưa có quy tắc nào. Hãy thêm bên dưới, hoặc chọn \"Nhớ lựa chọn cho trang này\" trong cửa sổ chọn.",
   "S.Rules.Add": "Thêm quy tắc",
@@ -124,5 +134,12 @@
   "S.Features.QrHint": "Hiện mã QR của liên kết trong cửa sổ để mở trên điện thoại",
   "S.Features.ClearUsage": "Lịch sử sử dụng",
   "S.Features.ClearUsageHint": "Dùng cho việc sắp xếp và \"Nhớ lựa chọn lần trước\"",
-  "S.Features.ClearUsageButton": "Xóa"
+  "S.Features.ClearUsageButton": "Xóa",
+  "S.Rules.Reopen": "Chọn lại",
+  "S.Rules.ReopenHint": "Trang đã nhớ sẽ mở thẳng. Giữ phím này khi nhấp liên kết để chọn lại",
+  "S.Rules.ReopenPress": "Nhấn phím muốn dùng",
+  "S.Rules.ReopenBad": "Phím không hợp lệ",
+  "S.Picker.RememberNote": "{0} + nhấp để chọn lại",
+  "S.Picker.Remembered": "Đã nhớ: mở bằng {0}",
+  "S.Picker.Forget": "Quên"
 }

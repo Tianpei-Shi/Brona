@@ -26,6 +26,15 @@
   "S.Home.GoDefault": "Angi som standard",
   "S.Home.TryIt": "Prøv",
   "S.Home.Preview": "Forhåndsvis vindu",
+  "S.Home.HowTo": "Slik gjør du",
+  "S.Home.HowClick": "Klikk på et nettleserikon",
+  "S.Home.HowClickHint": "Lenken åpnes der. Klikk utenfor vinduet for å avbryte",
+  "S.Home.KeyLeft": "Klikk",
+  "S.Home.HowKeys": "Trykk på en talltast",
+  "S.Home.HowKeysHint": "Tallene følger rekkefølgen i popupen. Piltaster og Enter fungerer også",
+  "S.Home.HowPrivate": "Høyreklikk for å åpne privat",
+  "S.Home.HowPrivateHint": "Eller hold inne Skift og trykk på en talltast",
+  "S.Home.KeyRight": "Høyreklikk",
   "S.Status.Ready.Title": "Alt klart",
   "S.Status.Ready.Desc": "Klikk på en lenke, så vises et nettleservalg midt på skjermen.",
   "S.Status.Pending.Title": "Ett steg igjen",
@@ -80,6 +89,7 @@
   "S.Reg.LinkType": "Brona-lenke",
   "S.Reg.HtmlType": "Brona-nettside",
 
+  "S.Link.Careful": "Kan være falsk",
   "S.Link.Punycode": "Internasjonalt domene (punycode) - kan etterligne et annet nettsted",
   "S.Link.Mixed": "Domenet blander ulike skrifttyper - et vanlig triks for å lure",
   "S.Link.Ip": "Adressen er en ren IP-adresse, ikke et nettstedsnavn",
@@ -93,7 +103,7 @@
   "S.Qr.TooLong": "Lenken er for lang for en QR-kode",
 
   "S.Rules.Title": "Regler",
-  "S.Rules.Hint": "Lenker som samsvarer åpnes rett i valgt nettleser, uten popup. Den første regelen som samsvarer gjelder. Hold inne Skift når du klikker på en lenke for å hoppe over reglene.",
+  "S.Rules.Hint": "Lenker som samsvarer åpnes rett i valgt nettleser, uten popup. Den første regelen som samsvarer gjelder.",
   "S.Rules.List": "Reglene dine",
   "S.Rules.Empty": "Ingen regler ennå. Legg til en nedenfor, eller huk av for \"Husk valget mitt for dette nettstedet\" i popupen.",
   "S.Rules.Add": "Legg til regel",
@@ -124,5 +134,12 @@
   "S.Features.QrHint": "Vis lenkens QR-kode i popupen for å åpne den på mobilen",
   "S.Features.ClearUsage": "Bruksloggen",
   "S.Features.ClearUsageHint": "Brukes til sortering og \"Husk siste valg\"",
-  "S.Features.ClearUsageButton": "Tøm"
+  "S.Features.ClearUsageButton": "Tøm",
+  "S.Rules.Reopen": "Velg på nytt",
+  "S.Rules.ReopenHint": "Nettsteder som huskes, åpnes direkte. Hold inne denne tasten når du klikker på en lenke for å velge på nytt",
+  "S.Rules.ReopenPress": "Trykk på en tast",
+  "S.Rules.ReopenBad": "Tasten kan ikke brukes",
+  "S.Picker.RememberNote": "{0} + klikk for å velge på nytt",
+  "S.Picker.Remembered": "Husket: åpnes i {0}",
+  "S.Picker.Forget": "Glem"
 }

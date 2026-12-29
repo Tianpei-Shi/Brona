@@ -1,5 +1,7 @@
 using System.Diagnostics;
+using System.Globalization;
 using System.Runtime.InteropServices;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -27,6 +29,7 @@ public partial class PickerWindow : Window
     private bool _closing;
     private string _privateTrigger = PrivateTriggers.RightClick;
     private AppConfig _config = new();
+    private int _columns = 6; // 一行最多放几个磁贴
     private int _initialIndex; // 弹出时获得键盘焦点的磁贴序号
 
     /// <param name="rawUrl">系统传入的链接</param>
@@ -85,9 +88,15 @@ public partial class PickerWindow : Window
     private void ApplyAppearance(AppConfig config)
     {
         double icon = config.IconSize;
-        Resources["TileMargin"] = new Thickness(0, 0, config.TileSpacing, 0);
+        double tile = Math.Max(76, icon + 48); // 名字至少有 76 宽可显示
+        // 一行最多 6 个；屏幕窄或间距大时更少，保证弹窗不会比屏幕宽
+        _columns = Math.Clamp((int)((SystemParameters.WorkArea.Width * 0.9 - 160) / (tile + config.TileSpacing)), 2, 6);
+        double rowGap = config.Browsers.Count > _columns ? 10 : 0;
+        Resources["TileMargin"] = new Thickness(0, 0, config.TileSpacing, rowGap);
+        Resources["TilesMargin"] = new Thickness(0, 0, 0, -rowGap);
+        Resources["TilesMaxWidth"] = _columns * (tile + config.TileSpacing) + 1;
         Resources["TileIconSize"] = icon;
-        Resources["TileWidth"] = Math.Max(76, icon + 48);  // 名字至少有 76 宽可显示
+        Resources["TileWidth"] = tile;
         Resources["TileHeight"] = icon + 40;                 // 图标 + 文字 + 上下留白
         Resources["PrivateChipVisibility"] = config.ShowPrivateButton ? Visibility.Visible : Visibility.Collapsed;
         _privateTrigger = config.PrivateTrigger;
@@ -108,8 +117,8 @@ public partial class PickerWindow : Window
         {
             SchemeIcon.Text = ""; // 文档图标
             SchemeIcon.Foreground = (Brush)FindResource("TextSecondaryBrush");
-            HostRun.Text = Path.GetFileName(uri.LocalPath);
-            PathRun.Text = "  " + Path.GetDirectoryName(uri.LocalPath);
+            HostText.Text = Path.GetFileName(uri.LocalPath);
+            PathText.Text = "  " + Path.GetDirectoryName(uri.LocalPath);
             UrlText.ToolTip = uri.LocalPath;
             return;
         }
@@ -117,39 +126,96 @@ public partial class PickerWindow : Window
         bool secure = uri.Scheme == Uri.UriSchemeHttps;
         SchemeIcon.Text = secure ? "" : ""; // 锁 / 开锁
         SchemeIcon.Foreground = (Brush)FindResource(secure ? "SuccessBrush" : "WarningBrush");
-        HostRun.Text = uri.IsDefaultPort ? uri.Host : $"{uri.Host}:{uri.Port}";
+        HostText.Text = uri.IsDefaultPort ? uri.Host : $"{uri.Host}:{uri.Port}";
         var rest = Uri.UnescapeDataString(uri.PathAndQuery + uri.Fragment);
-        PathRun.Text = rest == "/" ? "" : rest;
+        PathText.Text = rest == "/" ? "" : SafeText(rest);
         UrlText.ToolTip = (secure ? "" : Loc.Get("S.Picker.Insecure") + "\n") + uri.AbsoluteUri;
+    }
+
+    /// <summary>换行、不可见字符和会颠倒文字方向的字符保留成 %XX，免得撑变形弹窗或伪装网址</summary>
+    private static string SafeText(string s)
+    {
+        var sb = new StringBuilder(s.Length);
+        foreach (var r in s.EnumerateRunes())
+            sb.Append(Rune.GetUnicodeCategory(r) is UnicodeCategory.Control or UnicodeCategory.Format
+                or UnicodeCategory.LineSeparator or UnicodeCategory.ParagraphSeparator
+                ? Uri.EscapeDataString(r.ToString()) : r.ToString());
+        return sb.ToString();
     }
 
     /// <summary>按功能开关设置安全警告、二维码按钮和「记住此网站」复选框</summary>
     private void SetupExtras(Uri uri, AppConfig config)
     {
-        // 链接安全检查：有警告才显示图标，ToolTip 列出原因
+        // 链接安全检查：有警告才显示，悬停列出全部原因
         if (config.EnableLinkCheck)
         {
             var warnings = LinkInspector.Inspect(uri);
             if (warnings.Count > 0)
             {
-                WarnIcon.ToolTip = string.Join("\n", warnings.Select(w => "• " + w));
-                WarnIcon.Visibility = Visibility.Visible;
+                var tip = string.Join("\n", warnings.Select(w => "• " + w.Text));
+                // 可能是假网址：直接写出来，也不再显示代表安全的锁
+                if (warnings.Any(w => w.Suspicious))
+                {
+                    SchemeIcon.Text = WarnIcon.Text;
+                    SchemeIcon.Foreground = (Brush)FindResource("WarningTextBrush");
+                    SchemeIcon.ToolTip = WarnNote.ToolTip = tip;
+                    WarnNote.Visibility = Visibility.Visible;
+                }
+                else if (warnings.Count == 1 && uri.Scheme == Uri.UriSchemeHttp)
+                {
+                    SchemeIcon.ToolTip = tip; // 只是没加密：开着的锁已经说明了，不再多放一个图标
+                }
+                else
+                {
+                    WarnIcon.ToolTip = tip;
+                    WarnIcon.Visibility = Visibility.Visible;
+                }
             }
         }
 
         // 本地文件的二维码对手机没有意义
         QrButton.Visibility = config.ShowQrButton && !uri.IsFile ? Visibility.Visible : Visibility.Collapsed;
 
+        ShowRemember();
+    }
+
+    /// <summary>底部左侧：没记住的网站可以勾选「记住」；已经记住的写明平时用哪个打开，可以取消</summary>
+    private void ShowRemember()
+    {
         // 网址规则：只有启用规则且链接有域名时才能记住
-        if (config.EnableRules && RuleMatcher.RememberDomain(uri) is { } domain)
-        {
-            RememberBox.ToolTip = domain;
-            RememberBox.Visibility = Visibility.Visible;
-        }
+        if (!_config.EnableRules || _uri is null || RuleMatcher.RememberDomain(_uri) is not { } domain) return;
+
+        var saved = RuleMatcher.Remembered(_config, _uri);
+        RememberBox.Visibility = saved is null ? Visibility.Visible : Visibility.Collapsed;
+        RememberedPanel.Visibility = saved is null ? Visibility.Collapsed : Visibility.Visible;
+        RememberBox.ToolTip = domain;
+        if (saved is not { } s) return;
+        var name = s.Browser.ShortName + (s.Rule.Private ? $" ({Loc.Get("S.Picker.Private")})" : "");
+        RememberedText.Text = Loc.Format("S.Picker.Remembered", name);
+        RememberedText.ToolTip = RememberedText.Text + "\n" + domain; // 放不下时会省略，悬停看整句
+    }
+
+    /// <summary>勾选后，文字换成以后怎么重新选；取消勾选再换回来</summary>
+    private void Remember_Changed(object sender, RoutedEventArgs e)
+    {
+        if (RememberBox.IsChecked == true)
+            RememberText.Text = Loc.Format("S.Picker.RememberNote", KeyCombo.Parse(_config.ReopenKeys).Display);
+        else
+            RememberText.SetResourceReference(TextBlock.TextProperty, "S.Rules.Remember");
+    }
+
+    /// <summary>不再记住这个网站：立刻删掉那条规则，这一行换回「记住」复选框</summary>
+    private void Forget_Click(object sender, RoutedEventArgs e)
+    {
+        if (_uri is null) return;
+        RuleMatcher.Forget(_config, _uri);
+        TrySaveConfig();
+        ShowRemember();
     }
 
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
+        FitWidth();
         CenterOnCursorScreen();
         EnsureForeground();
         PlayShowAnimation();
@@ -157,6 +223,28 @@ public partial class PickerWindow : Window
 
         // 默认选中第一个浏览器（开启「记住上次选择」时为上次用的），直接按 Enter 即可打开
         Dispatcher.BeginInvoke(DispatcherPriority.Input, () => GetTile(_initialIndex)?.Focus());
+    }
+
+    /// <summary>
+    /// 弹窗宽度由浏览器那一排、底部一行和域名决定。路径只用剩下的位置，放不下就省略，悬停可看完整链接；
+    /// 域名很长时弹窗才会变宽，多出来的宽度分给磁贴，右侧不留空白。
+    /// </summary>
+    private void FitWidth()
+    {
+        PathText.MaxWidth = Math.Max(0, Header.ActualWidth - Header.DesiredSize.Width);
+        // 底部的文字会变，也只用这一行剩下的位置，弹窗不会跟着变宽（39 = 勾选框和两边的空隙）
+        double row = BottomRow.ActualWidth - WarnNote.ActualWidth;
+        RememberText.MaxWidth = Math.Max(0, row - 39);
+        RememberedText.MaxWidth = Math.Max(0, row - RememberedPanel.DesiredSize.Width);
+
+        int columns = Math.Min(_browsers.Count, _columns);
+        double spare = Header.ActualWidth - TileRow.Margin.Right - TileRow.ActualWidth;
+        if (columns > 0 && spare > 0)
+        {
+            Resources["TileWidth"] = (double)Resources["TileWidth"] + Math.Floor(spare / columns);
+            Resources["TilesMaxWidth"] = (double)Resources["TilesMaxWidth"] + spare;
+        }
+        UpdateLayout();
     }
 
     /// <summary>
@@ -225,23 +313,27 @@ public partial class PickerWindow : Window
 
     private void OnPreviewKeyDown(object sender, KeyEventArgs e)
     {
+        var key = e.Key == Key.System ? e.SystemKey : e.Key; // 按着 Alt 时，真正的键在 SystemKey 里
+        // 点链接前就按着、还没松开的键会不停重复，不能当成选择
+        bool repeat = (ComponentDispatcher.CurrentKeyboardMessage.lParam.ToInt64() & 0x40000000) != 0;
+
         // 数字键 1-9（主键盘和小键盘）直接选择
-        int index = e.Key switch
+        int index = key switch
         {
-            >= Key.D1 and <= Key.D9 => e.Key - Key.D1,
-            >= Key.NumPad1 and <= Key.NumPad9 => e.Key - Key.NumPad1,
+            >= Key.D1 and <= Key.D9 => key - Key.D1,
+            >= Key.NumPad1 and <= Key.NumPad9 => key - Key.NumPad1,
             _ => -1,
         };
         // 按住 Shift 表示无痕打开
         bool shift = Keyboard.Modifiers.HasFlag(ModifierKeys.Shift);
         if (index >= 0)
         {
-            if (index < _browsers.Count) Launch(_browsers[index], shift);
+            if (!repeat && index < _browsers.Count) Launch(_browsers[index], shift);
             e.Handled = true;
             return;
         }
 
-        switch (e.Key)
+        switch (key)
         {
             case Key.Escape:
                 // 二维码展开时，Esc 先收起二维码，再按一次才取消弹窗
@@ -250,7 +342,7 @@ public partial class PickerWindow : Window
                 e.Handled = true;
                 break;
             case Key.Enter when Keyboard.FocusedElement is Button { Tag: BrowserEntry b }:
-                Launch(b, shift);
+                if (!repeat) Launch(b, shift);
                 e.Handled = true;
                 break;
             case Key.C when Keyboard.Modifiers == ModifierKeys.Control:
@@ -266,10 +358,9 @@ public partial class PickerWindow : Window
         if (sender is Button { Tag: BrowserEntry b }) Launch(b, IsPrivateClick());
     }
 
-    /// <summary>右键：设置为“右键无痕”时以无痕打开</summary>
+    /// <summary>右键始终无痕打开，不受独立按钮显示或附加修饰键设置影响</summary>
     private void Tile_RightClick(object sender, MouseButtonEventArgs e)
     {
-        if (_privateTrigger != PrivateTriggers.RightClick) return;
         if (_shownTimer.Elapsed < ClickGuard) return;
         if (sender is Button { Tag: BrowserEntry b })
         {
@@ -323,15 +414,18 @@ public partial class PickerWindow : Window
             RuleMatcher.RememberChoice(_config, _uri, browser, inPrivate);
             dirty = true;
         }
-        if (!dirty) return;
+        if (dirty) TrySaveConfig();
+    }
 
+    private void TrySaveConfig()
+    {
         try
         {
             ConfigStore.Save(_config);
         }
         catch
         {
-            // 保存失败不影响已经打开的链接
+            // 保存失败不影响打开链接
         }
     }
 

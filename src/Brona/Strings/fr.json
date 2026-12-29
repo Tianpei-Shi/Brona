@@ -26,6 +26,15 @@
   "S.Home.GoDefault": "Définir par défaut",
   "S.Home.TryIt": "Essayer",
   "S.Home.Preview": "Aperçu de la fenêtre",
+  "S.Home.HowTo": "Comment l'utiliser",
+  "S.Home.HowClick": "Cliquez sur l'icône d'un navigateur",
+  "S.Home.HowClickHint": "Le lien s'y ouvre. Cliquez hors de la fenêtre pour annuler",
+  "S.Home.KeyLeft": "Clic",
+  "S.Home.HowKeys": "Appuyez sur un chiffre",
+  "S.Home.HowKeysHint": "Les chiffres suivent l'ordre de la fenêtre. Les flèches et Entrée marchent aussi",
+  "S.Home.HowPrivate": "Clic droit pour ouvrir en privé",
+  "S.Home.HowPrivateHint": "Ou maintenez Maj et appuyez sur un chiffre",
+  "S.Home.KeyRight": "Clic droit",
   "S.Status.Ready.Title": "Tout est prêt",
   "S.Status.Ready.Desc": "Cliquez sur n'importe quel lien : un sélecteur de navigateur apparaît au centre de l'écran.",
   "S.Status.Pending.Title": "Encore une étape",
@@ -80,6 +89,7 @@
   "S.Reg.LinkType": "Lien Brona",
   "S.Reg.HtmlType": "Page web Brona",
 
+  "S.Link.Careful": "Lien suspect",
   "S.Link.Punycode": "Domaine international (punycode) : peut imiter un autre site",
   "S.Link.Mixed": "Le domaine mélange plusieurs écritures : astuce courante pour imiter un site",
   "S.Link.Ip": "L'adresse est une IP brute, pas un nom de site",
@@ -93,7 +103,7 @@
   "S.Qr.TooLong": "Ce lien est trop long pour un code QR",
 
   "S.Rules.Title": "Règles",
-  "S.Rules.Hint": "Les liens correspondants s'ouvrent directement dans le navigateur choisi, sans fenêtre. La première règle correspondante l'emporte. Maintenez Maj en cliquant sur un lien pour ignorer les règles.",
+  "S.Rules.Hint": "Les liens correspondants s'ouvrent directement dans le navigateur choisi, sans fenêtre. La première règle correspondante l'emporte.",
   "S.Rules.List": "Vos règles",
   "S.Rules.Empty": "Aucune règle pour le moment. Ajoutez-en une ci-dessous ou cochez « Mémoriser mon choix pour ce site » dans la fenêtre.",
   "S.Rules.Add": "Ajouter une règle",
@@ -124,5 +134,12 @@
   "S.Features.QrHint": "Affiche le code QR du lien dans la fenêtre pour l'ouvrir sur votre téléphone",
   "S.Features.ClearUsage": "Historique d'utilisation",
   "S.Features.ClearUsageHint": "Sert au tri et à « Mémoriser le dernier choix »",
-  "S.Features.ClearUsageButton": "Effacer"
+  "S.Features.ClearUsageButton": "Effacer",
+  "S.Rules.Reopen": "Choisir à nouveau",
+  "S.Rules.ReopenHint": "Les sites mémorisés s'ouvrent directement. Maintenez cette touche en cliquant sur un lien pour choisir à nouveau",
+  "S.Rules.ReopenPress": "Appuyez sur une touche",
+  "S.Rules.ReopenBad": "Touche non valide",
+  "S.Picker.RememberNote": "{0} + clic pour choisir à nouveau",
+  "S.Picker.Remembered": "Mémorisé : s'ouvre dans {0}",
+  "S.Picker.Forget": "Oublier"
 }

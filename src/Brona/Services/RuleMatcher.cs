@@ -94,6 +94,20 @@ public static class RuleMatcher
         return host.Length == 0 ? null : host;
     }
 
+    /// <summary>已经记住的选择：对这个链接生效的，正是勾选「记住此网站的选择」时添加的那条规则；否则返回 null</summary>
+    public static (UrlRule Rule, BrowserEntry Browser)? Remembered(AppConfig config, Uri uri) =>
+        RememberDomain(uri) is { } domain && Resolve(config, uri) is { } hit && IsRuleOf(hit.Rule, domain) ? hit : null;
+
+    /// <summary>不再记住这个网站，以后点它的链接照常弹窗</summary>
+    public static void Forget(AppConfig config, Uri uri)
+    {
+        if (RememberDomain(uri) is { } domain) config.Rules.RemoveAll(r => IsRuleOf(r, domain));
+    }
+
+    private static bool IsRuleOf(UrlRule rule, string domain) =>
+        rule.MatchType == RuleMatchTypes.Domain &&
+        string.Equals(rule.Pattern.Trim().TrimStart('*', '.'), domain, StringComparison.OrdinalIgnoreCase);
+
     /// <summary>
     /// 添加一条 domain 规则。同一域名已有规则时先移除旧的；新规则放在最前面，保证最近的选择优先生效。
     /// </summary>
@@ -102,8 +116,7 @@ public static class RuleMatcher
         var domain = RememberDomain(uri);
         if (domain is null) return;
 
-        config.Rules.RemoveAll(r => r.MatchType == RuleMatchTypes.Domain &&
-                                    string.Equals(r.Pattern.Trim().TrimStart('*', '.'), domain, StringComparison.OrdinalIgnoreCase));
+        Forget(config, uri);
         config.Rules.Insert(0, new UrlRule
         {
             Pattern = domain,

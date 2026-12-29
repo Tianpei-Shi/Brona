@@ -1,7 +1,8 @@
 <Window x:Class="Brona.Views.SettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Brona" Width="760" Height="500" MinWidth="680" MinHeight="440"
+        xmlns:v="clr-namespace:Brona.Views"
+        Title="Brona" Width="760" Height="564" MinWidth="680" MinHeight="440"
         WindowStartupLocation="CenterScreen" Background="{DynamicResource CardBrush}"
         FontFamily="{StaticResource UiFont}" UseLayoutRounding="True">
 
@@ -39,7 +40,7 @@
                             </Border>
                             <StackPanel Orientation="Horizontal" Margin="14,0,0,0" VerticalAlignment="Center">
                                 <TextBlock x:Name="Icon" Text="{TemplateBinding Tag}" FontFamily="{StaticResource IconFont}"
-                                           FontSize="14" VerticalAlignment="Center" Margin="0,1,12,0" />
+                                           FontSize="16" VerticalAlignment="Center" Margin="0,1,12,0" />
                                 <ContentPresenter VerticalAlignment="Center" />
                             </StackPanel>
                         </Grid>
@@ -166,7 +167,7 @@
         <Style x:Key="SectionTitle" TargetType="TextBlock">
             <Setter Property="FontSize" Value="12" />
             <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Margin" Value="2,22,0,8" />
+            <Setter Property="Margin" Value="0,22,0,8" />
             <Setter Property="Foreground" Value="{DynamicResource TextTertiaryBrush}" />
         </Style>
 
@@ -190,7 +191,7 @@
         <DockPanel Margin="14,0,12,14">
             <!-- 品牌（位于标题栏区域，可拖动窗口） -->
             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Height="40" Margin="4,6,0,18">
-                <Image Source="{StaticResource LogoImage}" Width="26" Height="26" VerticalAlignment="Center" />
+                <Image Source="{StaticResource LogoSmallImage}" RenderOptions.BitmapScalingMode="HighQuality" Width="26" Height="26" VerticalAlignment="Center" />
                 <TextBlock Text="Brona" FontSize="16" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center"
                            Foreground="{DynamicResource TextPrimaryBrush}" />
             </StackPanel>
@@ -204,9 +205,9 @@
                 <RadioButton x:Name="NavBrowsers" Style="{StaticResource NavItem}" Content="{DynamicResource S.Nav.Browsers}"
                              Tag="&#xE774;" Checked="Nav_Checked" />
                 <RadioButton x:Name="NavRules" Style="{StaticResource NavItem}" Content="{DynamicResource S.Nav.Rules}"
-                             Tag="&#xE71C;" Checked="Nav_Checked" />
+                             Tag="&#xE9D5;" Checked="Nav_Checked" />
                 <RadioButton x:Name="NavFeatures" Style="{StaticResource NavItem}" Content="{DynamicResource S.Nav.Features}"
-                             Tag="&#xE945;" Checked="Nav_Checked" />
+                             Tag="&#xE9E9;" Checked="Nav_Checked" />
                 <RadioButton x:Name="NavAppearance" Style="{StaticResource NavItem}" Content="{DynamicResource S.Nav.Appearance}"
                              Tag="&#xE790;" Checked="Nav_Checked" />
                 <RadioButton x:Name="NavAbout" Style="{StaticResource NavItem}" Content="{DynamicResource S.Nav.About}"
@@ -234,50 +235,73 @@
                 </Grid.RenderTransform>
 
                 <!-- ========== 页面：概览 ========== -->
-                <ScrollViewer x:Name="PageHome" VerticalScrollBarVisibility="Auto">
-                    <StackPanel Margin="32,16,32,28">
+                <ScrollViewer x:Name="PageHome" Style="{StaticResource PageScroll}">
+                    <StackPanel Margin="32,16,32,20">
                         <TextBlock Style="{StaticResource PageTitle}" Text="{DynamicResource S.Home.Title}" />
 
-                        <!-- 状态：小圆点 + 一句话 + 一个按钮 -->
-                        <DockPanel Margin="0,22,0,0">
-                            <Ellipse x:Name="StatusDot" Width="8" Height="8" VerticalAlignment="Top" Margin="2,8,12,0" />
-                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
-                                <Button x:Name="OpenDefaultsButton" Style="{StaticResource GhostButton}" Margin="0,0,6,0"
+                        <!-- 状态：图标 + 一句话 + 一个按钮 -->
+                        <DockPanel Margin="0,18,0,0">
+                            <Border x:Name="StatusTile" Width="44" Height="44" CornerRadius="12" Margin="0,0,14,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="StatusIcon" FontFamily="{StaticResource IconFont}" FontSize="20"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                                <Button x:Name="OpenDefaultsButton" Style="{StaticResource GhostButton}"
                                         Content="{DynamicResource S.Home.SystemSettings}" Click="OpenDefaults_Click" />
                                 <Button x:Name="RegisterButton" Style="{StaticResource PrimaryButton}" Click="Register_Click" />
                             </StackPanel>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock x:Name="StatusTitle" FontSize="14" FontWeight="SemiBold"
+                                <TextBlock x:Name="StatusTitle" FontSize="15" FontWeight="SemiBold"
                                            Foreground="{DynamicResource TextPrimaryBrush}" />
-                                <TextBlock x:Name="StatusDesc" Style="{StaticResource CardHint}" />
+                                <TextBlock x:Name="StatusDesc" Style="{StaticResource CardHint}" FontSize="12" Margin="0,2,0,0" />
                             </StackPanel>
                         </DockPanel>
-
-                        <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="0,24,0,0" />
 
                         <!-- 试一试 -->
                         <TextBlock Style="{StaticResource SectionTitle}" Text="{DynamicResource S.Home.TryIt}" />
                         <DockPanel>
                             <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Margin="10,0,0,0"
-                                    Click="Test_Click">
+                                    Click="Test_Click"
+                                    AutomationProperties.Name="{DynamicResource S.Home.Preview}">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE768;" FontSize="11"
-                                               Margin="0,1,7,0" VerticalAlignment="Center" />
+                                    <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE768;" FontSize="12"
+                                               Margin="0,1,8,0" VerticalAlignment="Center" />
                                     <TextBlock Text="{DynamicResource S.Home.Preview}" VerticalAlignment="Center" />
                                 </StackPanel>
                             </Button>
                             <TextBox x:Name="TestUrlBox" Style="{StaticResource InputBox}" Text="https://github.com"
                                      FlowDirection="LeftToRight" />
                         </DockPanel>
+
+                        <!-- 怎么用 -->
+                        <TextBlock Style="{StaticResource SectionTitle}" Margin="0,22,0,2" Text="{DynamicResource S.Home.HowTo}" />
+                        <v:SettingRow Glyph="&#xE8B0;" Title="{DynamicResource S.Home.HowClick}" Hint="{DynamicResource S.Home.HowClickHint}">
+                            <Border Style="{StaticResource KeyCap}"><TextBlock Text="{DynamicResource S.Home.KeyLeft}" VerticalAlignment="Center" /></Border>
+                        </v:SettingRow>
+                        <v:SettingRow Glyph="&#xE765;" Title="{DynamicResource S.Home.HowKeys}" Hint="{DynamicResource S.Home.HowKeysHint}">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Style="{StaticResource KeyCap}"><TextBlock Text="1" VerticalAlignment="Center" HorizontalAlignment="Center" /></Border>
+                                <Border Style="{StaticResource KeyCap}"><TextBlock Text="2" VerticalAlignment="Center" HorizontalAlignment="Center" /></Border>
+                                <Border Style="{StaticResource KeyCap}"><TextBlock Text="3" VerticalAlignment="Center" HorizontalAlignment="Center" /></Border>
+                            </StackPanel>
+                        </v:SettingRow>
+                        <v:SettingRow Glyph="&#xE727;" Title="{DynamicResource S.Home.HowPrivate}" Hint="{DynamicResource S.Home.HowPrivateHint}">
+                            <Border Style="{StaticResource KeyCap}"><TextBlock Text="{DynamicResource S.Home.KeyRight}" VerticalAlignment="Center" /></Border>
+                        </v:SettingRow>
+                        <!-- 按键可以在「规则」页自己填 -->
+                        <v:SettingRow Glyph="&#xE8AB;" Title="{DynamicResource S.Rules.Reopen}" Hint="{DynamicResource S.Rules.ReopenHint}" IsLast="True">
+                            <Border Style="{StaticResource KeyCap}"><TextBlock x:Name="ReopenCap" VerticalAlignment="Center" /></Border>
+                        </v:SettingRow>
                     </StackPanel>
                 </ScrollViewer>
 
                 <!-- ========== 页面：浏览器 ========== -->
-                <ScrollViewer x:Name="PageBrowsers" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                <ScrollViewer x:Name="PageBrowsers" Style="{StaticResource PageScroll}" Visibility="Collapsed">
                     <StackPanel Margin="32,16,32,28">
                         <DockPanel>
                             <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" VerticalAlignment="Center"
-                                    Click="AddManual_Click">
+                                    Click="AddManual_Click"
+                                    AutomationProperties.Name="{DynamicResource S.Browsers.AddManual}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE710;" FontSize="11"
                                                Margin="0,1,7,0" VerticalAlignment="Center" />
@@ -304,7 +328,7 @@
                                             <!-- 拖动手柄：只在悬停时显示，鼠标变成小手 -->
                                             <Border x:Name="Grip" Width="34" Background="Transparent" Cursor="Hand"
                                                     ToolTip="{DynamicResource S.Browsers.DragTip}">
-                                                <Path x:Name="GripDots" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                <Path x:Name="GripDots" Opacity="0.3" HorizontalAlignment="Center" VerticalAlignment="Center"
                                                       Fill="{DynamicResource TextSecondaryBrush}"
                                                       Data="M1.6,0 A1.6,1.6 0 1 1 1.6,3.2 A1.6,1.6 0 1 1 1.6,0 Z
                                                             M7.6,0 A1.6,1.6 0 1 1 7.6,3.2 A1.6,1.6 0 1 1 7.6,0 Z
@@ -398,10 +422,26 @@
                 </ScrollViewer>
 
                 <!-- ========== 页面：规则 ========== -->
-                <ScrollViewer x:Name="PageRules" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                <ScrollViewer x:Name="PageRules" Style="{StaticResource PageScroll}" Visibility="Collapsed">
                     <StackPanel Margin="32,16,32,28">
                         <TextBlock Style="{StaticResource PageTitle}" Text="{DynamicResource S.Rules.Title}" />
                         <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Rules.Hint}" />
+
+                        <!-- 重新选择的按键：点一下框，按下想用的键就记住 -->
+                        <v:SettingRow Glyph="&#xE8AB;" Title="{DynamicResource S.Rules.Reopen}" Hint="{DynamicResource S.Rules.ReopenHint}" IsLast="True" Margin="0,12,0,0">
+                            <Grid>
+                                <TextBox x:Name="ReopenBox" Style="{StaticResource InputBox}" Width="200" Padding="10,0,26,0" Cursor="Hand"
+                                         IsReadOnly="True" SelectionBrush="Transparent" ContextMenu="{x:Null}" InputMethod.IsInputMethodEnabled="False"
+                                         AutomationProperties.Name="{DynamicResource S.Rules.Reopen}" AutomationProperties.HelpText="{DynamicResource S.Rules.ReopenHint}"
+                                         ToolTip="{DynamicResource S.Rules.ReopenPress}"
+                                         GotKeyboardFocus="ReopenBox_Enter" PreviewMouseLeftButtonDown="ReopenBox_Enter" LostKeyboardFocus="ReopenBox_Leave"
+                                         PreviewKeyDown="ReopenBox_KeyDown" PreviewKeyUp="ReopenBox_KeyUp" />
+                                <!-- 铅笔：这里可以改 -->
+                                <TextBlock Text="&#xE70F;" FontFamily="{StaticResource IconFont}" FontSize="14" IsHitTestVisible="False"
+                                           HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" />
+                            </Grid>
+                        </v:SettingRow>
 
                         <TextBlock Style="{StaticResource SectionTitle}" Text="{DynamicResource S.Rules.List}" />
                         <ItemsControl x:Name="RuleList" Background="Transparent">
@@ -462,7 +502,7 @@
 
                         <!-- 添加规则 -->
                         <TextBlock Style="{StaticResource SectionTitle}" Text="{DynamicResource S.Rules.Add}" />
-                        <Border Style="{StaticResource Panel}">
+                        <Border>
                             <StackPanel>
                                 <Grid>
                                     <Grid.ColumnDefinitions>
@@ -503,203 +543,108 @@
                 </ScrollViewer>
 
                 <!-- ========== 页面：功能 ========== -->
-                <ScrollViewer x:Name="PageFeatures" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
-                    <StackPanel Margin="32,16,32,28">
+                <ScrollViewer x:Name="PageFeatures" Style="{StaticResource PageScroll}" Visibility="Collapsed">
+                    <StackPanel Margin="32,16,32,20">
                         <TextBlock Style="{StaticResource PageTitle}" Text="{DynamicResource S.Features.Title}" />
-                        <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Features.Hint}" />
+                        <TextBlock Style="{StaticResource CardHint}" Margin="0,3,0,10" Text="{DynamicResource S.Features.Hint}" />
 
-                        <Border Style="{StaticResource Panel}" Margin="0,14,0,0">
-                            <DockPanel>
-                                <CheckBox x:Name="RulesToggle" DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}"
-                                          VerticalAlignment="Center" Margin="12,0,0,0" Click="Feature_Click" />
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{DynamicResource S.Features.Rules}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" />
-                                    <TextBlock Text="{DynamicResource S.Features.RulesHint}" FontSize="11.5" TextWrapping="Wrap"
-                                               Foreground="{DynamicResource TextTertiaryBrush}" />
-                                </StackPanel>
-                            </DockPanel>
-                        </Border>
-                        <Border Style="{StaticResource Panel}">
-                            <DockPanel>
-                                <CheckBox x:Name="ProfilesToggle" DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}"
-                                          VerticalAlignment="Center" Margin="12,0,0,0" Click="Feature_Click" />
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{DynamicResource S.Features.Profiles}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" />
-                                    <TextBlock Text="{DynamicResource S.Features.ProfilesHint}" FontSize="11.5" TextWrapping="Wrap"
-                                               Foreground="{DynamicResource TextTertiaryBrush}" />
-                                </StackPanel>
-                            </DockPanel>
-                        </Border>
-                        <Border Style="{StaticResource Panel}">
-                            <DockPanel>
-                                <CheckBox x:Name="SortUsageToggle" DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}"
-                                          VerticalAlignment="Center" Margin="12,0,0,0" Click="Feature_Click" />
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{DynamicResource S.Features.SortUsage}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" />
-                                    <TextBlock Text="{DynamicResource S.Features.SortUsageHint}" FontSize="11.5" TextWrapping="Wrap"
-                                               Foreground="{DynamicResource TextTertiaryBrush}" />
-                                </StackPanel>
-                            </DockPanel>
-                        </Border>
-                        <Border Style="{StaticResource Panel}">
-                            <DockPanel>
-                                <CheckBox x:Name="RememberLastToggle" DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}"
-                                          VerticalAlignment="Center" Margin="12,0,0,0" Click="Feature_Click" />
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{DynamicResource S.Features.RememberLast}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" />
-                                    <TextBlock Text="{DynamicResource S.Features.RememberLastHint}" FontSize="11.5" TextWrapping="Wrap"
-                                               Foreground="{DynamicResource TextTertiaryBrush}" />
-                                </StackPanel>
-                            </DockPanel>
-                        </Border>
-                        <Border Style="{StaticResource Panel}">
-                            <DockPanel>
-                                <CheckBox x:Name="LinkCheckToggle" DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}"
-                                          VerticalAlignment="Center" Margin="12,0,0,0" Click="Feature_Click" />
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{DynamicResource S.Features.LinkCheck}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" />
-                                    <TextBlock Text="{DynamicResource S.Features.LinkCheckHint}" FontSize="11.5" TextWrapping="Wrap"
-                                               Foreground="{DynamicResource TextTertiaryBrush}" />
-                                </StackPanel>
-                            </DockPanel>
-                        </Border>
-                        <Border Style="{StaticResource Panel}">
-                            <DockPanel>
-                                <CheckBox x:Name="QrToggle" DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}"
-                                          VerticalAlignment="Center" Margin="12,0,0,0" Click="Feature_Click" />
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{DynamicResource S.Features.Qr}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" />
-                                    <TextBlock Text="{DynamicResource S.Features.QrHint}" FontSize="11.5" TextWrapping="Wrap"
-                                               Foreground="{DynamicResource TextTertiaryBrush}" />
-                                </StackPanel>
-                            </DockPanel>
-                        </Border>
+                        <v:SettingRow Glyph="&#xE9D5;" Title="{DynamicResource S.Features.Rules}" Hint="{DynamicResource S.Features.RulesHint}">
+                            <CheckBox x:Name="RulesToggle" Style="{StaticResource ToggleSwitch}" Click="Feature_Click" />
+                        </v:SettingRow>
+                        <v:SettingRow Glyph="&#xE716;" Title="{DynamicResource S.Features.Profiles}" Hint="{DynamicResource S.Features.ProfilesHint}">
+                            <CheckBox x:Name="ProfilesToggle" Style="{StaticResource ToggleSwitch}" Click="Feature_Click" />
+                        </v:SettingRow>
+                        <v:SettingRow Glyph="&#xE8CB;" Title="{DynamicResource S.Features.SortUsage}" Hint="{DynamicResource S.Features.SortUsageHint}">
+                            <CheckBox x:Name="SortUsageToggle" Style="{StaticResource ToggleSwitch}" Click="Feature_Click" />
+                        </v:SettingRow>
+                        <v:SettingRow Glyph="&#xE81C;" Title="{DynamicResource S.Features.RememberLast}" Hint="{DynamicResource S.Features.RememberLastHint}">
+                            <CheckBox x:Name="RememberLastToggle" Style="{StaticResource ToggleSwitch}" Click="Feature_Click" />
+                        </v:SettingRow>
+                        <v:SettingRow Glyph="&#xEA18;" Title="{DynamicResource S.Features.LinkCheck}" Hint="{DynamicResource S.Features.LinkCheckHint}">
+                            <CheckBox x:Name="LinkCheckToggle" Style="{StaticResource ToggleSwitch}" Click="Feature_Click" />
+                        </v:SettingRow>
+                        <v:SettingRow Glyph="&#xED14;" Title="{DynamicResource S.Features.Qr}" Hint="{DynamicResource S.Features.QrHint}">
+                            <CheckBox x:Name="QrToggle" Style="{StaticResource ToggleSwitch}" Click="Feature_Click" />
+                        </v:SettingRow>
 
                         <!-- 清除使用记录 -->
-                        <Border Style="{StaticResource Panel}">
-                            <DockPanel>
-                                <Button x:Name="ClearUsageButton" DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}"
-                                        VerticalAlignment="Center" Margin="12,0,0,0" Content="{DynamicResource S.Features.ClearUsageButton}"
-                                        Click="ClearUsage_Click" />
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{DynamicResource S.Features.ClearUsage}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" />
-                                    <TextBlock Text="{DynamicResource S.Features.ClearUsageHint}" FontSize="11.5" TextWrapping="Wrap"
-                                               Foreground="{DynamicResource TextTertiaryBrush}" />
-                                </StackPanel>
-                            </DockPanel>
-                        </Border>
+                        <v:SettingRow Glyph="&#xE75C;" Title="{DynamicResource S.Features.ClearUsage}" Hint="{DynamicResource S.Features.ClearUsageHint}" IsLast="True">
+                            <Button x:Name="ClearUsageButton" Style="{StaticResource SecondaryButton}"
+                                    Content="{DynamicResource S.Features.ClearUsageButton}" Click="ClearUsage_Click" />
+                        </v:SettingRow>
                     </StackPanel>
                 </ScrollViewer>
 
                 <!-- ========== 页面：外观 ========== -->
-                <ScrollViewer x:Name="PageAppearance" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                <ScrollViewer x:Name="PageAppearance" Style="{StaticResource PageScroll}" Visibility="Collapsed">
                     <StackPanel Margin="32,16,32,28">
                         <DockPanel>
-                            <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" VerticalAlignment="Center"
-                                    Content="{DynamicResource S.Appearance.Reset}" Click="ResetAppearance_Click" />
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Style="{StaticResource GhostButton}" Margin="0,0,6,0"
+                                        Content="{DynamicResource S.Appearance.Reset}" Click="ResetAppearance_Click" />
+                                <Button Style="{StaticResource SecondaryButton}" Click="Test_Click" AutomationProperties.Name="{DynamicResource S.Home.Preview}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE768;" FontSize="12"
+                                                   Margin="0,1,8,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="{DynamicResource S.Home.Preview}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
                             <StackPanel>
                                 <TextBlock Style="{StaticResource PageTitle}" Text="{DynamicResource S.Appearance.Title}" />
                                 <TextBlock Style="{StaticResource CardHint}" Text="{DynamicResource S.Appearance.Hint}" />
                             </StackPanel>
                         </DockPanel>
 
-                        <TextBlock Style="{StaticResource SectionTitle}" Text="{DynamicResource S.Appearance.Popup}" />
-
-                        <!-- 浏览器间距 -->
-                        <Border Style="{StaticResource Panel}">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="200" />
-                                    <ColumnDefinition Width="56" />
-                                </Grid.ColumnDefinitions>
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{DynamicResource S.Appearance.Spacing}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" />
-                                    <TextBlock Text="{DynamicResource S.Appearance.SpacingHint}" FontSize="11.5" Foreground="{DynamicResource TextTertiaryBrush}" />
-                                </StackPanel>
-                                <Slider x:Name="SpacingSlider" Grid.Column="1" Style="{StaticResource SimpleSlider}"
-                                        Minimum="0" Maximum="80" Value="30" ValueChanged="Appearance_Changed" />
-                                <TextBlock x:Name="SpacingValue" Grid.Column="2" FontSize="12.5" VerticalAlignment="Center"
-                                           HorizontalAlignment="Right" Foreground="{DynamicResource TextSecondaryBrush}" />
-                            </Grid>
-                        </Border>
-
-                        <!-- 图标大小 -->
-                        <Border Style="{StaticResource Panel}">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="200" />
-                                    <ColumnDefinition Width="56" />
-                                </Grid.ColumnDefinitions>
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{DynamicResource S.Appearance.IconSize}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" />
-                                    <TextBlock Text="{DynamicResource S.Appearance.IconSizeHint}" FontSize="11.5" Foreground="{DynamicResource TextTertiaryBrush}" />
-                                </StackPanel>
-                                <Slider x:Name="IconSizeSlider" Grid.Column="1" Style="{StaticResource SimpleSlider}"
-                                        Minimum="16" Maximum="40" Value="24" ValueChanged="Appearance_Changed" />
-                                <TextBlock x:Name="IconSizeValue" Grid.Column="2" FontSize="12.5" VerticalAlignment="Center"
-                                           HorizontalAlignment="Right" Foreground="{DynamicResource TextSecondaryBrush}" />
-                            </Grid>
-                        </Border>
+                        <TextBlock Style="{StaticResource SectionTitle}" Margin="0,18,0,2" Text="{DynamicResource S.Appearance.Popup}" />
+                        <!-- 浏览器间距、图标大小 -->
+                        <v:SettingRow Glyph="&#xE799;" Title="{DynamicResource S.Appearance.Spacing}" Hint="{DynamicResource S.Appearance.SpacingHint}">
+                            <StackPanel Orientation="Horizontal">
+                                <Slider x:Name="SpacingSlider" Width="180" Style="{StaticResource SimpleSlider}"
+                                        Minimum="0" Maximum="80" Value="30" ValueChanged="Appearance_Changed"
+                                        AutomationProperties.Name="{DynamicResource S.Appearance.Spacing}" />
+                                <TextBlock x:Name="SpacingValue" Width="52" FontSize="12.5" VerticalAlignment="Center" TextAlignment="Right"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" />
+                            </StackPanel>
+                        </v:SettingRow>
+                        <v:SettingRow Glyph="&#xE740;" Title="{DynamicResource S.Appearance.IconSize}" Hint="{DynamicResource S.Appearance.IconSizeHint}" IsLast="True">
+                            <StackPanel Orientation="Horizontal">
+                                <Slider x:Name="IconSizeSlider" Width="180" Style="{StaticResource SimpleSlider}"
+                                        Minimum="16" Maximum="40" Value="24" ValueChanged="Appearance_Changed"
+                                        AutomationProperties.Name="{DynamicResource S.Appearance.IconSize}" />
+                                <TextBlock x:Name="IconSizeValue" Width="52" FontSize="12.5" VerticalAlignment="Center" TextAlignment="Right"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" />
+                            </StackPanel>
+                        </v:SettingRow>
 
                         <!-- 无痕打开方式 -->
-                        <TextBlock Style="{StaticResource SectionTitle}" Text="{DynamicResource S.Appearance.PrivateSection}" />
-                        <Border Style="{StaticResource Panel}">
-                            <DockPanel>
-                                <ComboBox x:Name="PrivateTriggerBox" DockPanel.Dock="Right" Width="200" Style="{StaticResource SimpleCombo}"
-                                          SelectionChanged="PrivateTrigger_Changed" />
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{DynamicResource S.Appearance.PrivateTrigger}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" />
-                                    <TextBlock Text="{DynamicResource S.Appearance.PrivateTriggerHint}" FontSize="11.5" TextWrapping="Wrap"
-                                               Foreground="{DynamicResource TextTertiaryBrush}" />
-                                </StackPanel>
-                            </DockPanel>
-                        </Border>
-                        <Border Style="{StaticResource Panel}">
-                            <DockPanel>
-                                <CheckBox x:Name="ShowPrivateToggle" DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}"
-                                          VerticalAlignment="Center" Click="ShowPrivate_Click" />
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{DynamicResource S.Appearance.ShowPrivateButton}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" />
-                                    <TextBlock Text="{DynamicResource S.Appearance.ShowPrivateButtonHint}" FontSize="11.5" TextWrapping="Wrap"
-                                               Foreground="{DynamicResource TextTertiaryBrush}" />
-                                </StackPanel>
-                            </DockPanel>
-                        </Border>
+                        <TextBlock Style="{StaticResource SectionTitle}" Margin="0,18,0,2" Text="{DynamicResource S.Appearance.PrivateSection}" />
+                        <v:SettingRow Glyph="&#xE962;" Title="{DynamicResource S.Appearance.PrivateTrigger}" Hint="{DynamicResource S.Appearance.PrivateTriggerHint}">
+                            <ComboBox x:Name="PrivateTriggerBox" Width="150" Style="{StaticResource SimpleCombo}"
+                                      SelectionChanged="PrivateTrigger_Changed" />
+                        </v:SettingRow>
+                        <v:SettingRow Glyph="&#xE727;" Title="{DynamicResource S.Appearance.ShowPrivateButton}" Hint="{DynamicResource S.Appearance.ShowPrivateButtonHint}" IsLast="True">
+                            <CheckBox x:Name="ShowPrivateToggle" Style="{StaticResource ToggleSwitch}" Click="ShowPrivate_Click" />
+                        </v:SettingRow>
 
                         <!-- 语言 -->
-                        <TextBlock Style="{StaticResource SectionTitle}" Text="{DynamicResource S.Appearance.LanguageSection}" />
-                        <Border Style="{StaticResource Panel}">
-                            <DockPanel>
-                                <ComboBox x:Name="LanguageBox" DockPanel.Dock="Right" Width="200" Style="{StaticResource SimpleCombo}"
-                                          SelectionChanged="Language_Changed" />
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{DynamicResource S.Appearance.Language}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" />
-                                    <TextBlock Text="{DynamicResource S.Appearance.LanguageHint}" FontSize="11.5" Foreground="{DynamicResource TextTertiaryBrush}" />
-                                </StackPanel>
-                            </DockPanel>
-                        </Border>
+                        <TextBlock Style="{StaticResource SectionTitle}" Margin="0,18,0,2" Text="{DynamicResource S.Appearance.LanguageSection}" />
+                        <v:SettingRow Glyph="&#xF2B7;" Title="{DynamicResource S.Appearance.Language}" Hint="{DynamicResource S.Appearance.LanguageHint}" IsLast="True">
+                            <ComboBox x:Name="LanguageBox" Width="200" Style="{StaticResource SimpleCombo}"
+                                      SelectionChanged="Language_Changed" />
+                        </v:SettingRow>
 
-                        <Button Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Margin="0,18,0,0"
-                                Click="Test_Click">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE768;" FontSize="11"
-                                           Margin="0,1,7,0" VerticalAlignment="Center" />
-                                <TextBlock Text="{DynamicResource S.Home.Preview}" VerticalAlignment="Center" />
-                            </StackPanel>
-                        </Button>
                     </StackPanel>
                 </ScrollViewer>
 
                 <!-- ========== 页面：关于 ========== -->
-                <ScrollViewer x:Name="PageAbout" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                <ScrollViewer x:Name="PageAbout" Style="{StaticResource PageScroll}" Visibility="Collapsed">
                     <StackPanel Margin="32,16,32,28">
                         <TextBlock Style="{StaticResource PageTitle}" Text="{DynamicResource S.About.Title}" />
 
                         <Border Style="{StaticResource Panel}" Margin="0,12,0,0" Padding="2,16">
                             <DockPanel>
-                                <Image Source="{StaticResource LogoImage}" Width="48" Height="48" Margin="0,0,16,0" />
+                                <Image Source="{StaticResource LogoImage}" RenderOptions.BitmapScalingMode="HighQuality" Width="48" Height="48" Margin="0,0,16,0" />
                                 <StackPanel VerticalAlignment="Center">
                                     <TextBlock Text="Brona" FontSize="15" FontWeight="SemiBold"
                                                Foreground="{DynamicResource TextPrimaryBrush}" />
@@ -708,25 +653,12 @@
                             </DockPanel>
                         </Border>
 
-                        <TextBlock Style="{StaticResource SectionTitle}" Text="{DynamicResource S.About.Location}" />
-                        <Border Style="{StaticResource Panel}">
-                            <TextBlock x:Name="ExePathText" FontSize="12" TextWrapping="Wrap" FlowDirection="LeftToRight"
-                                       HorizontalAlignment="Left" Foreground="{DynamicResource TextSecondaryBrush}" />
-                        </Border>
-
-                        <TextBlock Style="{StaticResource SectionTitle}" Text="{DynamicResource S.About.Uninstall}" />
-                        <Border Style="{StaticResource Panel}">
-                            <DockPanel>
-                                <Button x:Name="UnregisterButton" DockPanel.Dock="Right" Style="{StaticResource DangerButton}"
-                                        VerticalAlignment="Center" Margin="12,0,0,0" Content="{DynamicResource S.About.Unregister}"
-                                        Click="Unregister_Click" />
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{DynamicResource S.About.UninstallTitle}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" />
-                                    <TextBlock Text="{DynamicResource S.About.UninstallDesc}" FontSize="11.5" TextWrapping="Wrap"
-                                               Foreground="{DynamicResource TextTertiaryBrush}" />
-                                </StackPanel>
-                            </DockPanel>
-                        </Border>
+                        <!-- 程序位置：完整路径可能很长，允许换行 -->
+                        <v:SettingRow Glyph="&#xE8B7;" x:Name="LocationRow" Title="{DynamicResource S.About.Location}" />
+                        <v:SettingRow Glyph="&#xE74D;" Title="{DynamicResource S.About.UninstallTitle}" Hint="{DynamicResource S.About.UninstallDesc}" IsLast="True">
+                            <Button x:Name="UnregisterButton" Style="{StaticResource DangerButton}" Content="{DynamicResource S.About.Unregister}"
+                                    Click="Unregister_Click" />
+                        </v:SettingRow>
                     </StackPanel>
                 </ScrollViewer>
             </Grid>

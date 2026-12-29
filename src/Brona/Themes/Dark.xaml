@@ -12,7 +12,7 @@
 
     <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F1F2F6" />
     <SolidColorBrush x:Key="TextSecondaryBrush" Color="#A3A8B7" />
-    <SolidColorBrush x:Key="TextTertiaryBrush" Color="#727786" />
+    <SolidColorBrush x:Key="TextTertiaryBrush" Color="#9297A6" />
 
     <SolidColorBrush x:Key="AccentBrush" Color="#7088FF" />
     <SolidColorBrush x:Key="AccentSoftBrush" Color="#267088FF" />
@@ -23,8 +23,14 @@
     <SolidColorBrush x:Key="SuccessBrush" Color="#3CCB85" />
     <SolidColorBrush x:Key="WarningBrush" Color="#F2B53A" />
     <SolidColorBrush x:Key="DangerBrush" Color="#FF6B70" />
-    <SolidColorBrush x:Key="MutedBrush" Color="#5B5F6C" />
 
     <SolidColorBrush x:Key="ToggleOffBrush" Color="#3A3C47" />
     <SolidColorBrush x:Key="ToggleKnobOffBrush" Color="#A3A8B7" />
+    <!-- 状态与警告的柔和底色 -->
+    <SolidColorBrush x:Key="SuccessSoftBrush" Color="#263CCB85" />
+    <SolidColorBrush x:Key="WarningSoftBrush" Color="#3A3324" />
+    <SolidColorBrush x:Key="WarningTextBrush" Color="#F2C463" />
+    <SolidColorBrush x:Key="NeutralSoftBrush" Color="#2F313A" />
+    <SolidColorBrush x:Key="ScrollThumbBrush" Color="#40FFFFFF" />
+    <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#73FFFFFF" />
 </ResourceDictionary>

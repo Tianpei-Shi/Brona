@@ -26,6 +26,15 @@
   "S.Home.GoDefault": "Nastavit jako výchozí",
   "S.Home.TryIt": "Vyzkoušet",
   "S.Home.Preview": "Náhled okna",
+  "S.Home.HowTo": "Jak na to",
+  "S.Home.HowClick": "Klikněte na ikonu prohlížeče",
+  "S.Home.HowClickHint": "Odkaz se otevře v něm. Kliknutím mimo okno výběr zrušíte",
+  "S.Home.KeyLeft": "Kliknutí",
+  "S.Home.HowKeys": "Stiskněte číslo",
+  "S.Home.HowKeysHint": "Čísla odpovídají pořadí v okně. Fungují i šipky a Enter",
+  "S.Home.HowPrivate": "Pravé tlačítko otevře anonymně",
+  "S.Home.HowPrivateHint": "Nebo podržte Shift a stiskněte číslo",
+  "S.Home.KeyRight": "Pravé tlačítko",
   "S.Status.Ready.Title": "Vše připraveno",
   "S.Status.Ready.Desc": "Klikněte na libovolný odkaz a uprostřed obrazovky se zobrazí výběr prohlížeče.",
   "S.Status.Pending.Title": "Zbývá jeden krok",
@@ -80,6 +89,7 @@
   "S.Reg.LinkType": "Odkaz Brona",
   "S.Reg.HtmlType": "Webová stránka Brona",
 
+  "S.Link.Careful": "Může být falešný",
   "S.Link.Punycode": "Mezinárodní doména (punycode) - může napodobovat jiný web",
   "S.Link.Mixed": "Doména míchá různá písma - častý trik při napodobování webů",
   "S.Link.Ip": "Adresa je holá IP adresa, ne název webu",
@@ -93,7 +103,7 @@
   "S.Qr.TooLong": "Odkaz je příliš dlouhý pro QR kód",
 
   "S.Rules.Title": "Pravidla",
-  "S.Rules.Hint": "Odpovídající odkazy se otevřou přímo ve zvoleném prohlížeči bez okna. Platí první odpovídající pravidlo. Podržte Shift při kliknutí na odkaz, abyste pravidla přeskočili.",
+  "S.Rules.Hint": "Odpovídající odkazy se otevřou přímo ve zvoleném prohlížeči bez okna. Platí první odpovídající pravidlo.",
   "S.Rules.List": "Vaše pravidla",
   "S.Rules.Empty": "Zatím žádná pravidla. Přidejte je níže nebo v okně zaškrtněte „Zapamatovat si moji volbu pro tento web“.",
   "S.Rules.Add": "Přidat pravidlo",
@@ -124,5 +134,12 @@
   "S.Features.QrHint": "Zobrazit QR kód odkazu v okně, abyste jej otevřeli v telefonu",
   "S.Features.ClearUsage": "Historie používání",
   "S.Features.ClearUsageHint": "Používá se pro řazení a „Pamatovat si poslední volbu“",
-  "S.Features.ClearUsageButton": "Vymazat"
+  "S.Features.ClearUsageButton": "Vymazat",
+  "S.Rules.Reopen": "Vybrat znovu",
+  "S.Rules.ReopenHint": "Zapamatované weby se otevírají přímo. Chcete-li vybrat znovu, podržte při kliknutí na odkaz tuto klávesu",
+  "S.Rules.ReopenPress": "Stiskněte klávesu",
+  "S.Rules.ReopenBad": "Klávesu nelze použít",
+  "S.Picker.RememberNote": "{0} + kliknutí: vybrat znovu",
+  "S.Picker.Remembered": "Zapamatováno: otevírá {0}",
+  "S.Picker.Forget": "Zapomenout"
 }

@@ -26,6 +26,15 @@
   "S.Home.GoDefault": "הגדרה כברירת מחדל",
   "S.Home.TryIt": "נסו",
   "S.Home.Preview": "תצוגה מקדימה",
+  "S.Home.HowTo": "איך משתמשים",
+  "S.Home.HowClick": "לחצו על סמל של דפדפן",
+  "S.Home.HowClickHint": "הקישור ייפתח בו. לביטול, לחצו מחוץ לחלון",
+  "S.Home.KeyLeft": "לחיצה",
+  "S.Home.HowKeys": "הקישו על מקש מספר",
+  "S.Home.HowKeysHint": "המספרים לפי הסדר בחלון. אפשר גם עם החצים ו-Enter",
+  "S.Home.HowPrivate": "לחיצה ימנית פותחת בחלון פרטי",
+  "S.Home.HowPrivateHint": "או החזיקו Shift והקישו על מקש מספר",
+  "S.Home.KeyRight": "לחיצה ימנית",
   "S.Status.Ready.Title": "הכול מוכן",
   "S.Status.Ready.Desc": "לחצו על קישור כלשהו ובמרכז המסך יופיע חלון בחירת דפדפן.",
   "S.Status.Pending.Title": "עוד צעד אחד",
@@ -80,6 +89,7 @@
   "S.Reg.LinkType": "קישור Brona",
   "S.Reg.HtmlType": "דף אינטרנט Brona",
 
+  "S.Link.Careful": "ייתכן שהאתר מזויף",
   "S.Link.Punycode": "דומיין בינלאומי (punycode) - עשוי לחקות אתר אחר",
   "S.Link.Mixed": "הדומיין משלב כתבים שונים - תחבולה נפוצה לזיוף אתרים",
   "S.Link.Ip": "הכתובת היא כתובת IP גולמית ולא שם אתר",
@@ -93,7 +103,7 @@
   "S.Qr.TooLong": "הקישור ארוך מדי לקוד QR",
 
   "S.Rules.Title": "כללים",
-  "S.Rules.Hint": "קישורים תואמים נפתחים ישירות בדפדפן שנבחר, ללא חלון קופץ. הכלל התואם הראשון גובר. החזיקו Shift בעת לחיצה על קישור כדי לדלג על הכללים.",
+  "S.Rules.Hint": "קישורים תואמים נפתחים ישירות בדפדפן שנבחר, ללא חלון קופץ. הכלל התואם הראשון גובר.",
   "S.Rules.List": "הכללים שלי",
   "S.Rules.Empty": "אין כללים עדיין. הוסיפו כלל למטה, או סמנו \"זכור את הבחירה שלי לאתר זה\" בחלון הקופץ.",
   "S.Rules.Add": "הוספת כלל",
@@ -124,5 +134,12 @@
   "S.Features.QrHint": "הצג את קוד ה-QR של הקישור בחלון כדי לפתוח אותו בטלפון",
   "S.Features.ClearUsage": "היסטוריית שימוש",
   "S.Features.ClearUsageHint": "משמשת למיון ול\"זכור את הבחירה האחרונה\"",
-  "S.Features.ClearUsageButton": "נקה"
+  "S.Features.ClearUsageButton": "נקה",
+  "S.Rules.Reopen": "בחירה מחדש",
+  "S.Rules.ReopenHint": "אתרים שנזכרו נפתחים ישירות. החזיקו מקש זה בעת לחיצה על קישור כדי לבחור מחדש",
+  "S.Rules.ReopenPress": "לחצו על מקש",
+  "S.Rules.ReopenBad": "המקש לא נתמך",
+  "S.Picker.RememberNote": "{0} + לחיצה לבחירה מחדש",
+  "S.Picker.Remembered": "נזכר: נפתח ב־{0}",
+  "S.Picker.Forget": "שכח"
 }

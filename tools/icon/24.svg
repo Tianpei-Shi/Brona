@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+<defs>
+<linearGradient id="a1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset="0" stop-color="#607CF0" stop-opacity="1"/><stop offset="1" stop-color="#2F47BA" stop-opacity="1"/></linearGradient>
+<radialGradient id="a2" gradientUnits="userSpaceOnUse" cx="6.24" cy="-0.96" r="22.799999999999997"><stop stop-color="#fff" stop-opacity="0.1"/><stop offset=".72" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="a3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="0.3" stop-color="#fff" stop-opacity="0.1"/><stop offset="1" stop-color="#fff" stop-opacity="0.06"/></linearGradient>
+<filter id="a4" x="-50%" y="-50%" width="200%" height="210%"><feDropShadow dx="0" dy="0.624" stdDeviation="0.624" flood-color="#0B1444" flood-opacity="0.46"/></filter>
+</defs>
+<rect x="0" y="0" width="24" height="24" rx="5.5680000000000005" fill="url(#a1)"/>
+<rect x="0" y="0" width="24" height="24" rx="5.5680000000000005" fill="url(#a2)"/>
+<rect x="8" y="4" width="12" height="10" rx="2.4000000000000004" fill="#fff" fill-opacity=".27"/>
+<rect x="4" y="6" width="13" height="11" rx="2.4000000000000004" fill="#516ce0"/>
+<rect x="4" y="6" width="13" height="11" rx="2.4000000000000004" fill="#fff" fill-opacity=".30"/>
+<path d="M4,9 V8.4 A2.4000000000000004,2.4000000000000004 0 0 1 6.4,6 H14.6 A2.4000000000000004,2.4000000000000004 0 0 1 17,8.4 V9 Z" fill="#fff" fill-opacity=".64"/>
+<path d="M10.56,10.56L20.61,14.22L16.32,16.32L14.22,20.61Z" fill="#fff" stroke="#fff" stroke-width="1.44" stroke-linejoin="round" filter="url(#a4)"/>
+</svg>

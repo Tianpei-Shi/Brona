@@ -26,6 +26,15 @@
   "S.Home.GoDefault": "Alapértelmezetté tétel",
   "S.Home.TryIt": "Kipróbálás",
   "S.Home.Preview": "Ablak előnézete",
+  "S.Home.HowTo": "Így használd",
+  "S.Home.HowClick": "Kattints egy böngésző ikonjára",
+  "S.Home.HowClickHint": "A hivatkozás ott nyílik meg. Megszakításhoz kattints az ablakon kívülre",
+  "S.Home.KeyLeft": "Kattintás",
+  "S.Home.HowKeys": "Nyomj meg egy számbillentyűt",
+  "S.Home.HowKeysHint": "A számok az ablakbeli sorrendet követik. A nyilak és az Enter is működnek",
+  "S.Home.HowPrivate": "Jobb kattintással privát ablakban nyílik",
+  "S.Home.HowPrivateHint": "Vagy tartsd lenyomva a Shiftet, és nyomj meg egy számot",
+  "S.Home.KeyRight": "Jobb kattintás",
   "S.Status.Ready.Title": "Minden kész",
   "S.Status.Ready.Desc": "Kattints bármely hivatkozásra, és a képernyő közepén megjelenik a böngészőválasztó.",
   "S.Status.Pending.Title": "Még egy lépés",
@@ -80,6 +89,7 @@
   "S.Reg.LinkType": "Brona-hivatkozás",
   "S.Reg.HtmlType": "Brona-weblap",
 
+  "S.Link.Careful": "Hamis lehet",
   "S.Link.Punycode": "Nemzetközi domain (punycode) - egy másik oldalt utánozhat",
   "S.Link.Mixed": "A domain különböző írásrendszereket kever - gyakori megtévesztési trükk",
   "S.Link.Ip": "A cím nyers IP-cím, nem webhelynév",
@@ -93,7 +103,7 @@
   "S.Qr.TooLong": "Ez a hivatkozás túl hosszú QR-kódhoz",
 
   "S.Rules.Title": "Szabályok",
-  "S.Rules.Hint": "Az egyező hivatkozások felugró ablak nélkül, közvetlenül a kiválasztott böngészőben nyílnak meg. Az első egyező szabály érvényes. Tartsa lenyomva a Shiftet a hivatkozásra kattintáskor a szabályok kihagyásához.",
+  "S.Rules.Hint": "Az egyező hivatkozások felugró ablak nélkül, közvetlenül a kiválasztott böngészőben nyílnak meg. Az első egyező szabály érvényes.",
   "S.Rules.List": "Saját szabályok",
   "S.Rules.Empty": "Még nincs szabály. Adjon hozzá egyet lent, vagy jelölje be az ablakban az „Emlékezzen a választásomra ennél a webhelynél” lehetőséget.",
   "S.Rules.Add": "Szabály hozzáadása",
@@ -124,5 +134,12 @@
   "S.Features.QrHint": "A hivatkozás QR-kódjának megjelenítése az ablakban, hogy telefonon megnyithassa",
   "S.Features.ClearUsage": "Használati előzmények",
   "S.Features.ClearUsageHint": "Rendezéshez és az „Utolsó választás megjegyzése” funkcióhoz használt",
-  "S.Features.ClearUsageButton": "Törlés"
+  "S.Features.ClearUsageButton": "Törlés",
+  "S.Rules.Reopen": "Újraválasztás",
+  "S.Rules.ReopenHint": "A megjegyzett webhelyek közvetlenül megnyílnak. Az újraválasztáshoz tartsa lenyomva ezt a billentyűt, amikor egy hivatkozásra kattint",
+  "S.Rules.ReopenPress": "Nyomjon le egy gombot",
+  "S.Rules.ReopenBad": "Nem használható",
+  "S.Picker.RememberNote": "{0} + kattintás: újraválasztás",
+  "S.Picker.Remembered": "Megjegyezve: {0} nyitja meg",
+  "S.Picker.Forget": "Elfelejtés"
 }

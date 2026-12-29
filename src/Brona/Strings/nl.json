@@ -26,6 +26,15 @@
   "S.Home.GoDefault": "Standaard maken",
   "S.Home.TryIt": "Probeer het",
   "S.Home.Preview": "Voorbeeld venster",
+  "S.Home.HowTo": "Zo werkt het",
+  "S.Home.HowClick": "Klik op een browserpictogram",
+  "S.Home.HowClickHint": "De link opent daar. Klik buiten het venster om te annuleren",
+  "S.Home.KeyLeft": "Klik",
+  "S.Home.HowKeys": "Druk op een cijfertoets",
+  "S.Home.HowKeysHint": "De cijfers volgen de volgorde in de popup. Pijltoetsen en Enter werken ook",
+  "S.Home.HowPrivate": "Rechtsklik opent privé",
+  "S.Home.HowPrivateHint": "Of houd Shift ingedrukt en druk op een cijfertoets",
+  "S.Home.KeyRight": "Rechtsklik",
   "S.Status.Ready.Title": "Alles klaar",
   "S.Status.Ready.Desc": "Klik op een link en midden op het scherm verschijnt een browserkeuze.",
   "S.Status.Pending.Title": "Nog één stap",
@@ -80,6 +89,7 @@
   "S.Reg.LinkType": "Brona-link",
   "S.Reg.HtmlType": "Brona-webpagina",
 
+  "S.Link.Careful": "Mogelijk nep",
   "S.Link.Punycode": "Internationaal domein (punycode) - kan een andere site nabootsen",
   "S.Link.Mixed": "Domein mengt verschillende schriften - een bekende nepsite-truc",
   "S.Link.Ip": "Adres is een kaal IP-adres, geen sitenaam",
@@ -93,7 +103,7 @@
   "S.Qr.TooLong": "Deze link is te lang voor een QR-code",
 
   "S.Rules.Title": "Regels",
-  "S.Rules.Hint": "Overeenkomende links openen direct in de gekozen browser, zonder popup. De eerste overeenkomende regel geldt. Houd Shift ingedrukt bij het klikken op een link om regels over te slaan.",
+  "S.Rules.Hint": "Overeenkomende links openen direct in de gekozen browser, zonder popup. De eerste overeenkomende regel geldt.",
   "S.Rules.List": "Jouw regels",
   "S.Rules.Empty": "Nog geen regels. Voeg er hieronder een toe of vink in de popup \"Mijn keuze voor deze site onthouden\" aan.",
   "S.Rules.Add": "Regel toevoegen",
@@ -124,5 +134,12 @@
   "S.Features.QrHint": "De QR-code van de link in de popup tonen om hem op je telefoon te openen",
   "S.Features.ClearUsage": "Gebruiksgeschiedenis",
   "S.Features.ClearUsageHint": "Gebruikt voor sorteren en \"Laatste keuze onthouden\"",
-  "S.Features.ClearUsageButton": "Wissen"
+  "S.Features.ClearUsageButton": "Wissen",
+  "S.Rules.Reopen": "Opnieuw kiezen",
+  "S.Rules.ReopenHint": "Onthouden sites openen direct. Houd deze toets ingedrukt bij het klikken op een link om opnieuw te kiezen",
+  "S.Rules.ReopenPress": "Druk op een toets",
+  "S.Rules.ReopenBad": "Die toets kan niet",
+  "S.Picker.RememberNote": "{0} + klik om opnieuw te kiezen",
+  "S.Picker.Remembered": "Onthouden: opent in {0}",
+  "S.Picker.Forget": "Vergeten"
 }

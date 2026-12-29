@@ -26,6 +26,15 @@
   "S.Home.GoDefault": "Setează ca implicit",
   "S.Home.TryIt": "Încercați",
   "S.Home.Preview": "Previzualizare fereastră",
+  "S.Home.HowTo": "Cum se folosește",
+  "S.Home.HowClick": "Faceți clic pe pictograma unui browser",
+  "S.Home.HowClickHint": "Linkul se deschide acolo. Faceți clic în afara ferestrei pentru a anula",
+  "S.Home.KeyLeft": "Clic",
+  "S.Home.HowKeys": "Apăsați o cifră",
+  "S.Home.HowKeysHint": "Cifrele urmează ordinea din fereastră. Merg și săgețile și Enter",
+  "S.Home.HowPrivate": "Clic dreapta deschide privat",
+  "S.Home.HowPrivateHint": "Sau țineți apăsat Shift și apăsați o cifră",
+  "S.Home.KeyRight": "Clic dreapta",
   "S.Status.Ready.Title": "Totul este gata",
   "S.Status.Ready.Desc": "Faceți clic pe orice link și în centrul ecranului apare alegerea browserului.",
   "S.Status.Pending.Title": "Încă un pas",
@@ -80,6 +89,7 @@
   "S.Reg.LinkType": "Link Brona",
   "S.Reg.HtmlType": "Pagină web Brona",
 
+  "S.Link.Careful": "Poate fi fals",
   "S.Link.Punycode": "Domeniu internațional (punycode) - poate imita alt site",
   "S.Link.Mixed": "Domeniul amestecă alfabete diferite - un truc frecvent de imitare",
   "S.Link.Ip": "Adresa este un IP, nu un nume de site",
@@ -93,7 +103,7 @@
   "S.Qr.TooLong": "Acest link este prea lung pentru un cod QR",
 
   "S.Rules.Title": "Reguli",
-  "S.Rules.Hint": "Linkurile care se potrivesc se deschid direct în browserul ales, fără fereastră. Se aplică prima regulă potrivită. Ține apăsat Shift când dai clic pe un link pentru a sări peste reguli.",
+  "S.Rules.Hint": "Linkurile care se potrivesc se deschid direct în browserul ales, fără fereastră. Se aplică prima regulă potrivită.",
   "S.Rules.List": "Regulile tale",
   "S.Rules.Empty": "Nicio regulă încă. Adaugă una mai jos sau bifează „Ține minte alegerea mea pentru acest site” în fereastră.",
   "S.Rules.Add": "Adaugă o regulă",
@@ -124,5 +134,12 @@
   "S.Features.QrHint": "Afișează codul QR al linkului în fereastră pentru a-l deschide pe telefon",
   "S.Features.ClearUsage": "Istoric de utilizare",
   "S.Features.ClearUsageHint": "Folosit pentru sortare și „Ține minte ultima alegere”",
-  "S.Features.ClearUsageButton": "Șterge"
+  "S.Features.ClearUsageButton": "Șterge",
+  "S.Rules.Reopen": "Alege din nou",
+  "S.Rules.ReopenHint": "Site-urile ținute minte se deschid direct. Ține apăsată această tastă când dai clic pe un link pentru a alege din nou",
+  "S.Rules.ReopenPress": "Apasă o tastă",
+  "S.Rules.ReopenBad": "Tastă nepermisă",
+  "S.Picker.RememberNote": "{0} + clic pentru a alege din nou",
+  "S.Picker.Remembered": "Ținut minte: se deschide în {0}",
+  "S.Picker.Forget": "Uită"
 }

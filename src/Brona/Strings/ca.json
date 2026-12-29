@@ -26,6 +26,15 @@
   "S.Home.GoDefault": "Defineix per defecte",
   "S.Home.TryIt": "Prova-ho",
   "S.Home.Preview": "Previsualitza la finestra",
+  "S.Home.HowTo": "Com es fa servir",
+  "S.Home.HowClick": "Fes clic a la icona d'un navegador",
+  "S.Home.HowClickHint": "L'enllaç s'hi obre. Fes clic fora de la finestra per cancel·lar",
+  "S.Home.KeyLeft": "Clic",
+  "S.Home.HowKeys": "Prem un número",
+  "S.Home.HowKeysHint": "Els números segueixen l'ordre de la finestra. També van bé les fletxes i Retorn",
+  "S.Home.HowPrivate": "Clic dret per obrir en privat",
+  "S.Home.HowPrivateHint": "O mantén Maj i prem un número",
+  "S.Home.KeyRight": "Clic dret",
   "S.Status.Ready.Title": "Tot a punt",
   "S.Status.Ready.Desc": "Fes clic a qualsevol enllaç i apareixerà un selector de navegador al centre de la pantalla.",
   "S.Status.Pending.Title": "Un pas més",
@@ -80,6 +89,7 @@
   "S.Reg.LinkType": "Enllaç de Brona",
   "S.Reg.HtmlType": "Pàgina web de Brona",
 
+  "S.Link.Careful": "Pot ser fals",
   "S.Link.Punycode": "Domini internacional (punycode) - pot imitar un altre lloc",
   "S.Link.Mixed": "El domini barreja alfabets diferents - truc habitual per imitar llocs",
   "S.Link.Ip": "L'adreça és una IP, no el nom d'un lloc web",
@@ -93,7 +103,7 @@
   "S.Qr.TooLong": "Aquest enllaç és massa llarg per a un codi QR",
 
   "S.Rules.Title": "Regles",
-  "S.Rules.Hint": "Els enllaços que coincideixen s'obren directament al navegador triat, sense finestra emergent. Guanya la primera regla que coincideixi. Mantén premut Maj en fer clic en un enllaç per ometre les regles.",
+  "S.Rules.Hint": "Els enllaços que coincideixen s'obren directament al navegador triat, sense finestra emergent. Guanya la primera regla que coincideixi.",
   "S.Rules.List": "Les teves regles",
   "S.Rules.Empty": "Encara no hi ha regles. Afegeix-ne una a sota o marca «Recorda la meva elecció per a aquest lloc» a la finestra.",
   "S.Rules.Add": "Afegeix una regla",
@@ -124,5 +134,12 @@
   "S.Features.QrHint": "Mostra el codi QR de l'enllaç a la finestra per obrir-lo al mòbil",
   "S.Features.ClearUsage": "Historial d'ús",
   "S.Features.ClearUsageHint": "S'utilitza per ordenar i per a «Recorda l'última elecció»",
-  "S.Features.ClearUsageButton": "Esborra"
+  "S.Features.ClearUsageButton": "Esborra",
+  "S.Rules.Reopen": "Torna a triar",
+  "S.Rules.ReopenHint": "Els llocs recordats s'obren directament. Mantén premuda aquesta tecla en fer clic en un enllaç per tornar a triar",
+  "S.Rules.ReopenPress": "Prem una tecla",
+  "S.Rules.ReopenBad": "Tecla no vàlida",
+  "S.Picker.RememberNote": "{0} + clic per tornar a triar",
+  "S.Picker.Remembered": "Recordat: s'obre amb {0}",
+  "S.Picker.Forget": "Oblida"
 }

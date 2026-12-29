@@ -27,8 +27,8 @@ public sealed class AppConfig
     /// </summary>
     public string PrivateTrigger { get; set; } = PrivateTriggers.RightClick;
 
-    /// <summary>是否在磁贴下方显示「无痕」按钮</summary>
-    public bool ShowPrivateButton { get; set; } = true;
+    /// <summary>是否在磁贴下方显示「无痕」按钮；默认隐藏，仍可右键无痕打开</summary>
+    public bool ShowPrivateButton { get; set; }
 
     /// <summary>界面语言："auto"（跟随系统）或语言代码，如 "zh-CN"、"en"</summary>
     public string Language { get; set; } = "auto";
@@ -38,6 +38,9 @@ public sealed class AppConfig
 
     /// <summary>网址规则（按顺序匹配，第一条命中的生效）</summary>
     public List<UrlRule> Rules { get; set; } = [];
+
+    /// <summary>「重新选择」的按键，如 "Shift"（默认）、"Ctrl+Alt"、"F8"：按住它点链接时不走规则，照样弹窗</summary>
+    public string ReopenKeys { get; set; } = "Shift";
 
     /// <summary>设置里是否列出浏览器的多用户配置（Chrome / Edge / Firefox 等）供添加</summary>
     public bool DetectProfiles { get; set; } = true;

@@ -26,6 +26,15 @@
   "S.Home.GoDefault": "Jadikan lalai",
   "S.Home.TryIt": "Cuba",
   "S.Home.Preview": "Pratonton tetingkap",
+  "S.Home.HowTo": "Cara guna",
+  "S.Home.HowClick": "Klik ikon pelayar",
+  "S.Home.HowClickHint": "Pautan dibuka di situ. Klik di luar tetingkap untuk membatalkan",
+  "S.Home.KeyLeft": "Klik",
+  "S.Home.HowKeys": "Tekan kekunci nombor",
+  "S.Home.HowKeysHint": "Nombor mengikut susunan dalam popup. Kekunci anak panah dan Enter juga boleh",
+  "S.Home.HowPrivate": "Klik kanan untuk buka secara peribadi",
+  "S.Home.HowPrivateHint": "Atau tahan Shift dan tekan nombor",
+  "S.Home.KeyRight": "Klik kanan",
   "S.Status.Ready.Title": "Semua sedia",
   "S.Status.Ready.Desc": "Klik mana-mana pautan dan pemilih pelayar akan muncul di tengah skrin.",
   "S.Status.Pending.Title": "Satu langkah lagi",
@@ -80,6 +89,7 @@
   "S.Reg.LinkType": "Pautan Brona",
   "S.Reg.HtmlType": "Halaman web Brona",
 
+  "S.Link.Careful": "Mungkin palsu",
   "S.Link.Punycode": "Domain antarabangsa (punycode) - mungkin meniru laman lain",
   "S.Link.Mixed": "Domain mencampurkan skrip berbeza - helah biasa untuk meniru laman",
   "S.Link.Ip": "Alamat ialah IP, bukan nama laman web",
@@ -93,7 +103,7 @@
   "S.Qr.TooLong": "Pautan ini terlalu panjang untuk kod QR",
 
   "S.Rules.Title": "Peraturan",
-  "S.Rules.Hint": "Pautan yang sepadan dibuka terus dalam pelayar pilihan tanpa popup. Peraturan sepadan pertama digunakan. Tahan Shift semasa mengklik pautan untuk melangkau peraturan.",
+  "S.Rules.Hint": "Pautan yang sepadan dibuka terus dalam pelayar pilihan tanpa popup. Peraturan sepadan pertama digunakan.",
   "S.Rules.List": "Peraturan anda",
   "S.Rules.Empty": "Belum ada peraturan. Tambah di bawah, atau tandakan \"Ingat pilihan saya untuk laman ini\" dalam popup.",
   "S.Rules.Add": "Tambah peraturan",
@@ -124,5 +134,12 @@
   "S.Features.QrHint": "Papar kod QR pautan dalam popup untuk dibuka pada telefon",
   "S.Features.ClearUsage": "Sejarah penggunaan",
   "S.Features.ClearUsageHint": "Digunakan untuk pengisihan dan \"Ingat pilihan terakhir\"",
-  "S.Features.ClearUsageButton": "Kosongkan"
+  "S.Features.ClearUsageButton": "Kosongkan",
+  "S.Rules.Reopen": "Pilih semula",
+  "S.Rules.ReopenHint": "Laman yang diingati dibuka terus. Tahan kekunci ini semasa mengklik pautan untuk memilih semula",
+  "S.Rules.ReopenPress": "Tekan satu kekunci",
+  "S.Rules.ReopenBad": "Tidak boleh digunakan",
+  "S.Picker.RememberNote": "{0} + klik untuk pilih semula",
+  "S.Picker.Remembered": "Diingati: dibuka dalam {0}",
+  "S.Picker.Forget": "Lupakan"
 }

@@ -31,6 +31,8 @@
 
   <ItemGroup>
     <Resource Include="Assets\brona.ico" />
+    <Resource Include="Assets\logo.png" />
+    <Resource Include="Assets\logo-small.png" />
     <!-- 语言包：编译进程序，资源名为 Brona.Strings.{语言代码}.json -->
     <EmbeddedResource Include="Strings\*.json" LogicalName="Brona.Strings.%(Filename).json" />
   </ItemGroup>

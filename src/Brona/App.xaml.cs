@@ -36,8 +36,10 @@ public partial class App : Application
             return;
         }
 
+        // 设置里的「预览弹窗」在链接前加 --preview：就算这个网站有规则也要弹出来
+        bool preview = e.Args is ["--preview", ..];
         // 系统以 "Brona.exe" "%1" 方式调用，第一个非空参数即为链接
-        var target = e.Args.FirstOrDefault(a => !string.IsNullOrWhiteSpace(a));
+        var target = e.Args.Skip(preview ? 1 : 0).FirstOrDefault(a => !string.IsNullOrWhiteSpace(a));
 
         Window window;
         if (target is null)
@@ -47,8 +49,9 @@ public partial class App : Application
         else
         {
             var config = ConfigStore.Load();
-            // 命中网址规则：不弹窗，直接用指定浏览器打开
-            if (TryOpenByRule(config, target))
+            // 命中网址规则：不弹窗，直接用指定浏览器打开；按住「重新选择」的键点链接时仍然弹窗
+            bool choose = preview || KeyCombo.Parse(config.ReopenKeys).IsHeld(NativeMethods.HeldAtStart);
+            if (!choose && TryOpenByRule(config, target))
             {
                 Shutdown();
                 return;
@@ -61,13 +64,11 @@ public partial class App : Application
 
     /// <summary>
     /// 启用了网址规则时，尝试按规则直接打开链接。成功打开返回 true；
-    /// 没有命中、按住 Shift（跳过规则强制弹窗）或打开失败时返回 false，由调用方显示弹窗。
+    /// 没有命中或打开失败时返回 false，由调用方显示弹窗。
     /// </summary>
     private static bool TryOpenByRule(AppConfig config, string target)
     {
-        const int VK_SHIFT = 0x10;
         if (!config.EnableRules || config.Rules.Count == 0) return false;
-        if ((NativeMethods.GetAsyncKeyState(VK_SHIFT) & 0x8000) != 0) return false;
         if (!BrowserLauncher.TryNormalize(target, out var uri)) return false;
         if (RuleMatcher.Resolve(config, uri) is not { } hit) return false;
         var (rule, browser) = hit;

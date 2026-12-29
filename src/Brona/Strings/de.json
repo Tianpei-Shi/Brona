@@ -26,6 +26,15 @@
   "S.Home.GoDefault": "Als Standard festlegen",
   "S.Home.TryIt": "Ausprobieren",
   "S.Home.Preview": "Vorschau",
+  "S.Home.HowTo": "So geht's",
+  "S.Home.HowClick": "Auf ein Browsersymbol klicken",
+  "S.Home.HowClickHint": "Der Link wird dort geöffnet. Ein Klick außerhalb des Fensters bricht ab",
+  "S.Home.KeyLeft": "Klick",
+  "S.Home.HowKeys": "Schneller mit den Zifferntasten",
+  "S.Home.HowKeysHint": "Die Ziffern folgen der Reihenfolge im Popup. Pfeiltasten und Eingabetaste gehen auch",
+  "S.Home.HowPrivate": "Rechtsklick öffnet privat",
+  "S.Home.HowPrivateHint": "Oder Umschalt halten und eine Zifferntaste drücken",
+  "S.Home.KeyRight": "Rechtsklick",
   "S.Status.Ready.Title": "Alles bereit",
   "S.Status.Ready.Desc": "Klicke auf einen Link, und in der Bildschirmmitte erscheint eine Browserauswahl.",
   "S.Status.Pending.Title": "Noch ein Schritt",
@@ -80,6 +89,7 @@
   "S.Reg.LinkType": "Brona-Link",
   "S.Reg.HtmlType": "Brona-Webseite",
 
+  "S.Link.Careful": "Evtl. gefälscht",
   "S.Link.Punycode": "Internationale Domain (Punycode) - könnte eine andere Seite nachahmen",
   "S.Link.Mixed": "Domain mischt verschiedene Schriften - ein typischer Trick für Fälschungen",
   "S.Link.Ip": "Adresse ist eine reine IP, kein Websitename",
@@ -93,7 +103,7 @@
   "S.Qr.TooLong": "Dieser Link ist zu lang für einen QR-Code",
 
   "S.Rules.Title": "Regeln",
-  "S.Rules.Hint": "Passende Links öffnen sich direkt im gewählten Browser, ohne Popup. Die erste passende Regel gilt. Halten Sie beim Klick auf einen Link die Umschalttaste gedrückt, um Regeln zu überspringen.",
+  "S.Rules.Hint": "Passende Links öffnen sich direkt im gewählten Browser, ohne Popup. Die erste passende Regel gilt.",
   "S.Rules.List": "Ihre Regeln",
   "S.Rules.Empty": "Noch keine Regeln. Fügen Sie unten eine hinzu oder haken Sie im Popup \"Auswahl für diese Website merken\" an.",
   "S.Rules.Add": "Regel hinzufügen",
@@ -124,5 +134,12 @@
   "S.Features.QrHint": "Den QR-Code des Links im Popup anzeigen, um ihn auf dem Handy zu öffnen",
   "S.Features.ClearUsage": "Nutzungsverlauf",
   "S.Features.ClearUsageHint": "Wird für die Sortierung und \"Letzte Auswahl merken\" verwendet",
-  "S.Features.ClearUsageButton": "Löschen"
+  "S.Features.ClearUsageButton": "Löschen",
+  "S.Rules.Reopen": "Erneut auswählen",
+  "S.Rules.ReopenHint": "Gemerkte Websites öffnen sich direkt. Halten Sie beim Klick auf einen Link diese Taste gedrückt, um erneut auszuwählen",
+  "S.Rules.ReopenPress": "Taste drücken",
+  "S.Rules.ReopenBad": "Taste nicht nutzbar",
+  "S.Picker.RememberNote": "{0} + Klick: erneut auswählen",
+  "S.Picker.Remembered": "Gemerkt: öffnet in {0}",
+  "S.Picker.Forget": "Vergessen"
 }

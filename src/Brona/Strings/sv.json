@@ -26,6 +26,15 @@
   "S.Home.GoDefault": "Ange som standard",
   "S.Home.TryIt": "Prova",
   "S.Home.Preview": "Förhandsgranska fönster",
+  "S.Home.HowTo": "Så gör du",
+  "S.Home.HowClick": "Klicka på en webbläsarikon",
+  "S.Home.HowClickHint": "Länken öppnas där. Klicka utanför fönstret för att avbryta",
+  "S.Home.KeyLeft": "Klick",
+  "S.Home.HowKeys": "Tryck på en siffertangent",
+  "S.Home.HowKeysHint": "Siffrorna följer ordningen i popupen. Piltangenter och Retur fungerar också",
+  "S.Home.HowPrivate": "Högerklicka för att öppna privat",
+  "S.Home.HowPrivateHint": "Eller håll ned Skift och tryck på en siffertangent",
+  "S.Home.KeyRight": "Högerklick",
   "S.Status.Ready.Title": "Allt klart",
   "S.Status.Ready.Desc": "Klicka på en länk så visas ett webbläsarval mitt på skärmen.",
   "S.Status.Pending.Title": "Ett steg kvar",
@@ -80,6 +89,7 @@
   "S.Reg.LinkType": "Brona-länk",
   "S.Reg.HtmlType": "Brona-webbsida",
 
+  "S.Link.Careful": "Kan vara falsk",
   "S.Link.Punycode": "Internationell domän (punycode) - kan imitera en annan webbplats",
   "S.Link.Mixed": "Domänen blandar olika skriftsystem - ett vanligt knep för förfalskning",
   "S.Link.Ip": "Adressen är en ren IP-adress, inte ett webbplatsnamn",
@@ -93,7 +103,7 @@
   "S.Qr.TooLong": "Länken är för lång för en QR-kod",
 
   "S.Rules.Title": "Regler",
-  "S.Rules.Hint": "Matchande länkar öppnas direkt i vald webbläsare, utan popup. Den första matchande regeln gäller. Håll ned Skift när du klickar på en länk för att hoppa över reglerna.",
+  "S.Rules.Hint": "Matchande länkar öppnas direkt i vald webbläsare, utan popup. Den första matchande regeln gäller.",
   "S.Rules.List": "Dina regler",
   "S.Rules.Empty": "Inga regler ännu. Lägg till en nedan eller bocka i \"Kom ihåg mitt val för den här webbplatsen\" i popupen.",
   "S.Rules.Add": "Lägg till regel",
@@ -124,5 +134,12 @@
   "S.Features.QrHint": "Visa länkens QR-kod i popupen för att öppna den på mobilen",
   "S.Features.ClearUsage": "Användningshistorik",
   "S.Features.ClearUsageHint": "Används för sortering och \"Kom ihåg senaste val\"",
-  "S.Features.ClearUsageButton": "Rensa"
+  "S.Features.ClearUsageButton": "Rensa",
+  "S.Rules.Reopen": "Välj igen",
+  "S.Rules.ReopenHint": "Ihågkomna webbplatser öppnas direkt. Håll ned den här tangenten när du klickar på en länk för att välja igen",
+  "S.Rules.ReopenPress": "Tryck på en tangent",
+  "S.Rules.ReopenBad": "Den tangenten går inte",
+  "S.Picker.RememberNote": "{0} + klick för att välja igen",
+  "S.Picker.Remembered": "Ihågkommen: öppnas i {0}",
+  "S.Picker.Forget": "Glöm"
 }

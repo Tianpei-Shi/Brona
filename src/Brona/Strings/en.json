@@ -31,6 +31,15 @@
   "S.Home.TryIt": "Try it",
   "S.Home.Preview": "Preview popup",
 
+  "S.Home.HowTo": "How to use",
+  "S.Home.HowClick": "Click a browser icon",
+  "S.Home.HowClickHint": "The link opens there. Click outside the window to cancel",
+  "S.Home.KeyLeft": "Click",
+  "S.Home.HowKeys": "Press a number key",
+  "S.Home.HowKeysHint": "Numbers follow the popup order. Arrow keys and Enter work too",
+  "S.Home.HowPrivate": "Right-click to open privately",
+  "S.Home.HowPrivateHint": "Or hold Shift and press a number key",
+  "S.Home.KeyRight": "Right-click",
   "S.Status.Ready.Title": "All set",
   "S.Status.Ready.Desc": "Click any link and a browser picker will appear in the center of the screen.",
   "S.Status.Pending.Title": "One more step",
@@ -61,9 +70,9 @@
   "S.Appearance.IconSizeHint": "Size of the browser icons",
   "S.Appearance.PrivateSection": "Private browsing",
   "S.Appearance.PrivateTrigger": "Open privately with",
-  "S.Appearance.PrivateTriggerHint": "Shift + number key always opens a private window",
+  "S.Appearance.PrivateTriggerHint": "Right-click and Shift + number always open privately; optionally add Ctrl/Shift + click",
   "S.Appearance.ShowPrivateButton": "Show \"Private\" buttons",
-  "S.Appearance.ShowPrivateButtonHint": "Show a small Private button under each browser",
+  "S.Appearance.ShowPrivateButtonHint": "Hidden by default; right-click still opens a private window",
   "S.Appearance.LanguageSection": "Language",
   "S.Appearance.Language": "Display language",
   "S.Appearance.LanguageHint": "Takes effect immediately",
@@ -91,6 +100,7 @@
   "S.Reg.LinkType": "Brona link",
   "S.Reg.HtmlType": "Brona web page",
 
+  "S.Link.Careful": "May be fake",
   "S.Link.Punycode": "International (punycode) domain - may imitate another site",
   "S.Link.Mixed": "Domain mixes different scripts - a common look-alike trick",
   "S.Link.Ip": "Address is a raw IP, not a website name",
@@ -104,7 +114,7 @@
   "S.Qr.TooLong": "This link is too long for a QR code",
 
   "S.Rules.Title": "Rules",
-  "S.Rules.Hint": "Matching links open straight in the chosen browser, with no popup. The first matching rule wins. Hold Shift when clicking a link to skip rules.",
+  "S.Rules.Hint": "Matching links open straight in the chosen browser, with no popup. The first matching rule wins.",
   "S.Rules.List": "Your rules",
   "S.Rules.Empty": "No rules yet. Add one below, or tick \"Remember my choice for this site\" in the popup.",
   "S.Rules.Add": "Add a rule",
@@ -135,5 +145,12 @@
   "S.Features.QrHint": "Show a QR code of the link in the popup, to open it on your phone",
   "S.Features.ClearUsage": "Usage history",
   "S.Features.ClearUsageHint": "Used for sorting and \"Remember last choice\"",
-  "S.Features.ClearUsageButton": "Clear"
+  "S.Features.ClearUsageButton": "Clear",
+  "S.Rules.Reopen": "Choose again",
+  "S.Rules.ReopenHint": "Remembered sites open straight away. Hold this key while clicking a link to choose again",
+  "S.Rules.ReopenPress": "Press a key",
+  "S.Rules.ReopenBad": "Can't use that key",
+  "S.Picker.RememberNote": "Hold {0} and click to choose again",
+  "S.Picker.Remembered": "Remembered: opens in {0}",
+  "S.Picker.Forget": "Forget"
 }

@@ -26,6 +26,15 @@
   "S.Home.GoDefault": "既定に設定",
   "S.Home.TryIt": "試してみる",
   "S.Home.Preview": "ポップアップをプレビュー",
+  "S.Home.HowTo": "使い方",
+  "S.Home.HowClick": "ブラウザーのアイコンをクリック",
+  "S.Home.HowClickHint": "そのブラウザーでリンクが開きます。ウィンドウの外をクリックするとキャンセルできます",
+  "S.Home.KeyLeft": "クリック",
+  "S.Home.HowKeys": "数字キーならもっと速い",
+  "S.Home.HowKeysHint": "数字はポップアップの並び順。矢印キーと Enter でも選べます",
+  "S.Home.HowPrivate": "右クリックするとシークレットで開く",
+  "S.Home.HowPrivateHint": "Shift を押しながら数字キーでも開けます",
+  "S.Home.KeyRight": "右クリック",
   "S.Status.Ready.Title": "準備完了",
   "S.Status.Ready.Desc": "リンクをクリックすると、画面中央にブラウザー選択画面が表示されます。",
   "S.Status.Pending.Title": "あと一歩",
@@ -80,6 +89,7 @@
   "S.Reg.LinkType": "Brona リンク",
   "S.Reg.HtmlType": "Brona Web ページ",
 
+  "S.Link.Careful": "偽サイトの可能性",
   "S.Link.Punycode": "国際化ドメイン（punycode）- 別サイトを装っている可能性があります",
   "S.Link.Mixed": "ドメインに異なる文字種が混在しています - なりすましの常套手段です",
   "S.Link.Ip": "アドレスがサイト名ではなく IP アドレスです",
@@ -93,7 +103,7 @@
   "S.Qr.TooLong": "このリンクは QR コードにするには長すぎます",
 
   "S.Rules.Title": "ルール",
-  "S.Rules.Hint": "一致したリンクはポップアップなしで指定のブラウザーで直接開きます。最初に一致したルールが優先されます。リンクをクリックするときに Shift キーを押すとルールをスキップします。",
+  "S.Rules.Hint": "一致したリンクはポップアップなしで指定のブラウザーで直接開きます。最初に一致したルールが優先されます。",
   "S.Rules.List": "マイルール",
   "S.Rules.Empty": "ルールはまだありません。下で追加するか、ポップアップで「このサイトの選択を記憶する」にチェックを入れてください。",
   "S.Rules.Add": "ルールを追加",
@@ -124,5 +134,12 @@
   "S.Features.QrHint": "ポップアップにリンクの QR コードを表示し、スマートフォンで開けるようにします",
   "S.Features.ClearUsage": "使用履歴",
   "S.Features.ClearUsageHint": "並べ替えと「前回の選択を記憶」に使用",
-  "S.Features.ClearUsageButton": "消去"
+  "S.Features.ClearUsageButton": "消去",
+  "S.Rules.Reopen": "もう一度選ぶ",
+  "S.Rules.ReopenHint": "記憶したサイトは直接開きます。このキーを押しながらリンクをクリックすると、もう一度選べます",
+  "S.Rules.ReopenPress": "使いたいキーを押す",
+  "S.Rules.ReopenBad": "このキーは使えません",
+  "S.Picker.RememberNote": "{0} を押しながらクリックで選び直し",
+  "S.Picker.Remembered": "記憶済み：{0} で開く",
+  "S.Picker.Forget": "記憶を解除"
 }

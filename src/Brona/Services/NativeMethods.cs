@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
 namespace Brona.Services;
@@ -53,6 +54,14 @@ internal static partial class NativeMethods
     /// <summary>读取按键的实时状态（高位为 1 表示当前按下），程序刚启动、还没有窗口时也可用</summary>
     [LibraryImport("user32.dll")]
     public static partial short GetAsyncKeyState(int vKey);
+
+    /// <summary>点链接那一刻按着的全部按键（虚拟键码）</summary>
+    public static HashSet<int> HeldAtStart { get; private set; } = [];
+
+    /// <summary>程序一载入就记下，这时界面还没开始准备；等到读完设置再看，手可能已经松开了</summary>
+    [ModuleInitializer]
+    internal static void RememberHeldKeys() =>
+        HeldAtStart = [.. Enumerable.Range(1, 254).Where(vk => GetAsyncKeyState(vk) < 0)];
 
     [LibraryImport("user32.dll")]
     public static partial void keybd_event(byte vk, byte scan, uint flags, UIntPtr extra);

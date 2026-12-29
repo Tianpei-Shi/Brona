@@ -1,76 +1,15 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:v="clr-namespace:Brona.Views">
 
     <!-- ============ 字体 ============ -->
     <FontFamily x:Key="UiFont">Segoe UI Variable Text, Microsoft YaHei UI, Segoe UI</FontFamily>
     <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
 
-    <!-- ============ 品牌图标（与 tools/make-icon.ps1 生成的 exe 图标一致） ============ -->
-    <!-- 分叉图形：主干 + 两条曲线分支 + 实心箭头 + 起点圆点 -->
-    <PathGeometry x:Key="LogoStroke" Figures="M32,45 L32,37 C32,31 26,28 22,24 M32,37 C32,31 38,28 42,24" />
-    <PathGeometry x:Key="LogoArrows" Figures="M15.5,16.5 L27.5,19.5 L18.5,28.5 Z M48.5,16.5 L36.5,19.5 L45.5,28.5 Z" />
-    <EllipseGeometry x:Key="LogoDot" Center="32,49.5" RadiusX="5" RadiusY="5" />
-
-    <DrawingImage x:Key="LogoImage">
-        <DrawingImage.Drawing>
-            <DrawingGroup>
-                <!-- 背景：紫 → 蓝 → 青 渐变圆角方块 -->
-                <GeometryDrawing>
-                    <GeometryDrawing.Brush>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                            <GradientStop Color="#7C4DFF" Offset="0" />
-                            <GradientStop Color="#446BFF" Offset="0.5" />
-                            <GradientStop Color="#1FC2F0" Offset="1" />
-                        </LinearGradientBrush>
-                    </GeometryDrawing.Brush>
-                    <GeometryDrawing.Geometry>
-                        <RectangleGeometry Rect="2,2,60,60" RadiusX="15" RadiusY="15" />
-                    </GeometryDrawing.Geometry>
-                </GeometryDrawing>
-                <!-- 顶部柔和高光 -->
-                <GeometryDrawing>
-                    <GeometryDrawing.Brush>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,0.53">
-                            <GradientStop Color="#38FFFFFF" Offset="0" />
-                            <GradientStop Color="#00FFFFFF" Offset="1" />
-                        </LinearGradientBrush>
-                    </GeometryDrawing.Brush>
-                    <GeometryDrawing.Geometry>
-                        <RectangleGeometry Rect="2,2,60,60" RadiusX="15" RadiusY="15" />
-                    </GeometryDrawing.Geometry>
-                </GeometryDrawing>
-                <!-- 图形阴影（下移 1.6） -->
-                <DrawingGroup>
-                    <DrawingGroup.Transform>
-                        <TranslateTransform Y="1.6" />
-                    </DrawingGroup.Transform>
-                    <GeometryDrawing Geometry="{StaticResource LogoStroke}">
-                        <GeometryDrawing.Pen>
-                            <Pen Brush="#2D141450" Thickness="5.2" StartLineCap="Round" EndLineCap="Round" LineJoin="Round" />
-                        </GeometryDrawing.Pen>
-                    </GeometryDrawing>
-                    <GeometryDrawing Brush="#2D141450" Geometry="{StaticResource LogoArrows}">
-                        <GeometryDrawing.Pen>
-                            <Pen Brush="#2D141450" Thickness="2.2" LineJoin="Round" />
-                        </GeometryDrawing.Pen>
-                    </GeometryDrawing>
-                    <GeometryDrawing Brush="#2D141450" Geometry="{StaticResource LogoDot}" />
-                </DrawingGroup>
-                <!-- 白色主体 -->
-                <GeometryDrawing Geometry="{StaticResource LogoStroke}">
-                    <GeometryDrawing.Pen>
-                        <Pen Brush="White" Thickness="5.2" StartLineCap="Round" EndLineCap="Round" LineJoin="Round" />
-                    </GeometryDrawing.Pen>
-                </GeometryDrawing>
-                <GeometryDrawing Brush="White" Geometry="{StaticResource LogoArrows}">
-                    <GeometryDrawing.Pen>
-                        <Pen Brush="White" Thickness="2.2" LineJoin="Round" />
-                    </GeometryDrawing.Pen>
-                </GeometryDrawing>
-                <GeometryDrawing Brush="White" Geometry="{StaticResource LogoDot}" />
-            </DrawingGroup>
-        </DrawingImage.Drawing>
-    </DrawingImage>
+    <!-- ============ 品牌图标（与 exe 图标同一份图） ============ -->
+    <BitmapImage x:Key="LogoImage" UriSource="pack://application:,,,/Assets/logo.png" />
+    <!-- 侧栏等 32 像素上下的地方用细节更少的一份 -->
+    <BitmapImage x:Key="LogoSmallImage" UriSource="pack://application:,,,/Assets/logo-small.png" />
 
     <!-- ============ 键盘焦点框 ============ -->
     <Style x:Key="FocusRing">
@@ -183,10 +122,12 @@
 
     <!-- 图标按钮（关闭、设置等） -->
     <Style x:Key="IconButton" TargetType="Button" BasedOn="{StaticResource ButtonBase}">
+        <!-- 只有图标，读屏软件读悬停提示里的文字 -->
+        <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}, TargetNullValue=''}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
         <Setter Property="FontFamily" Value="{StaticResource IconFont}" />
-        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontSize" Value="16" />
         <Setter Property="Width" Value="32" />
         <Setter Property="Height" Value="32" />
         <Setter Property="MinHeight" Value="0" />
@@ -195,6 +136,7 @@
 
     <!-- ============ 浏览器磁贴：选中时上浮 + 强调色描边 ============ -->
     <Style x:Key="BrowserTile" TargetType="Button">
+        <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}, TargetNullValue=''}" />
         <Setter Property="Width" Value="76" />
         <Setter Property="Height" Value="64" />
         <!-- 磁贴之间留出间距，避免误选 -->
@@ -495,7 +437,7 @@
                 <ControlTemplate TargetType="TextBox">
                     <Border x:Name="Box" CornerRadius="8" BorderThickness="1"
                             Background="{DynamicResource InputBrush}" BorderBrush="{DynamicResource InputBorderBrush}">
-                        <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"
+                        <ScrollViewer x:Name="PART_ContentHost"
                                       VerticalAlignment="Center" Focusable="False" />
                     </Border>
                     <ControlTemplate.Triggers>
@@ -529,5 +471,129 @@
         <Setter Property="Margin" Value="0,3,0,0" />
         <Setter Property="TextWrapping" Value="Wrap" />
         <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+
+    <!-- ============ 设置行：图标 + 标题 + 说明 + 右侧控件 ============ -->
+    <Style TargetType="{x:Type v:SettingRow}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Padding" Value="0,11" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type v:SettingRow}">
+                    <Grid Background="Transparent">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border x:Name="Tile" Width="38" Height="38" CornerRadius="11" Margin="0,0,14,0" VerticalAlignment="Center"
+                                Background="{DynamicResource AccentSoftBrush}">
+                            <TextBlock x:Name="Icon" Text="{TemplateBinding Glyph}" FontFamily="{StaticResource IconFont}" FontSize="20"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource AccentBrush}" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="{TemplateBinding Padding}" MinHeight="36" VerticalAlignment="Center">
+                            <TextBlock Text="{TemplateBinding Title}" FontSize="13.5" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <TextBlock Text="{TemplateBinding Hint}" FontSize="12" Margin="0,1,0,0" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource TextTertiaryBrush}" />
+                        </StackPanel>
+                        <ContentPresenter Grid.Column="2" Margin="16,0,0,0" VerticalAlignment="Center" />
+                        <!-- 分隔线从文字开始画，不压在图标下面 -->
+                        <Border x:Name="Line" Grid.Column="1" Grid.ColumnSpan="2" Height="1" VerticalAlignment="Bottom"
+                                Background="{DynamicResource DividerBrush}" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsActive" Value="False">
+                            <Setter TargetName="Tile" Property="Background" Value="{DynamicResource NeutralSoftBrush}" />
+                            <Setter TargetName="Icon" Property="Foreground" Value="{DynamicResource TextTertiaryBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsLast" Value="True">
+                            <Setter TargetName="Line" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- 按键提示小标签 -->
+    <Style x:Key="KeyCap" TargetType="Border">
+        <Setter Property="MinWidth" Value="26" />
+        <Setter Property="Height" Value="24" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Padding" Value="8,0" />
+        <Setter Property="Margin" Value="4,0,0,0" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InputBorderBrush}" />
+        <Setter Property="TextElement.FontSize" Value="12" />
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+
+    <!-- ============ 滚动条：细圆条，鼠标移上去加粗 ============ -->
+    <Style x:Key="ScrollThumb" TargetType="Thumb">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Thumb">
+                    <Grid Background="Transparent">
+                        <Border x:Name="Bar" Width="4" CornerRadius="2" HorizontalAlignment="Center"
+                                Background="{DynamicResource ScrollThumbBrush}" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ScrollBar}}" Value="True">
+                            <Setter TargetName="Bar" Property="Width" Value="6" />
+                            <Setter TargetName="Bar" Property="CornerRadius" Value="3" />
+                            <Setter TargetName="Bar" Property="Background" Value="{DynamicResource ScrollThumbHoverBrush}" />
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="ScrollBar">
+        <Setter Property="Background" Value="Transparent" />
+        <Style.Triggers>
+            <Trigger Property="Orientation" Value="Vertical">
+                <Setter Property="Width" Value="12" />
+                <Setter Property="MinWidth" Value="12" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ScrollBar">
+                            <Grid Background="Transparent">
+                                <Track x:Name="PART_Track" IsDirectionReversed="True" Margin="0,4">
+                                    <Track.DecreaseRepeatButton>
+                                        <RepeatButton Command="ScrollBar.PageUpCommand" Style="{StaticResource SliderBlank}" />
+                                    </Track.DecreaseRepeatButton>
+                                    <Track.IncreaseRepeatButton>
+                                        <RepeatButton Command="ScrollBar.PageDownCommand" Style="{StaticResource SliderBlank}" />
+                                    </Track.IncreaseRepeatButton>
+                                    <Track.Thumb>
+                                        <Thumb Style="{StaticResource ScrollThumb}" MinHeight="32" />
+                                    </Track.Thumb>
+                                </Track>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- 页面滚动区：滚动条浮在右侧空白上，不占内容宽度 -->
+    <Style x:Key="PageScroll" TargetType="ScrollViewer">
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ScrollViewer">
+                    <Grid>
+                        <ScrollContentPresenter CanContentScroll="{TemplateBinding CanContentScroll}" />
+                        <ScrollBar x:Name="PART_VerticalScrollBar" HorizontalAlignment="Right" Margin="0,0,4,4"
+                                   Maximum="{TemplateBinding ScrollableHeight}" ViewportSize="{TemplateBinding ViewportHeight}"
+                                   Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                   Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 </ResourceDictionary>

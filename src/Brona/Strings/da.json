@@ -26,6 +26,15 @@
   "S.Home.GoDefault": "Angiv som standard",
   "S.Home.TryIt": "Prøv det",
   "S.Home.Preview": "Forhåndsvis vindue",
+  "S.Home.HowTo": "Sådan gør du",
+  "S.Home.HowClick": "Klik på et browserikon",
+  "S.Home.HowClickHint": "Linket åbnes der. Klik uden for vinduet for at annullere",
+  "S.Home.KeyLeft": "Klik",
+  "S.Home.HowKeys": "Tryk på en taltast",
+  "S.Home.HowKeysHint": "Tallene følger rækkefølgen i popuppen. Piletaster og Enter virker også",
+  "S.Home.HowPrivate": "Højreklik for at åbne privat",
+  "S.Home.HowPrivateHint": "Eller hold Skift nede, og tryk på en taltast",
+  "S.Home.KeyRight": "Højreklik",
   "S.Status.Ready.Title": "Alt er klar",
   "S.Status.Ready.Desc": "Klik på et link, og et browservalg vises midt på skærmen.",
   "S.Status.Pending.Title": "Ét trin mere",
@@ -80,6 +89,7 @@
   "S.Reg.LinkType": "Brona-link",
   "S.Reg.HtmlType": "Brona-webside",
 
+  "S.Link.Careful": "Kan være falsk",
   "S.Link.Punycode": "International domæne (punycode) - kan efterligne et andet websted",
   "S.Link.Mixed": "Domænet blander forskellige skrifttyper - et almindeligt snyderitrick",
   "S.Link.Ip": "Adressen er en rå IP-adresse, ikke et webstednavn",
@@ -93,7 +103,7 @@
   "S.Qr.TooLong": "Linket er for langt til en QR-kode",
 
   "S.Rules.Title": "Regler",
-  "S.Rules.Hint": "Matchende links åbnes direkte i den valgte browser uden popup. Den første matchende regel gælder. Hold Skift nede, når du klikker på et link, for at springe reglerne over.",
+  "S.Rules.Hint": "Matchende links åbnes direkte i den valgte browser uden popup. Den første matchende regel gælder.",
   "S.Rules.List": "Dine regler",
   "S.Rules.Empty": "Ingen regler endnu. Tilføj en nedenfor, eller sæt kryds ved \"Husk mit valg for dette websted\" i popuppen.",
   "S.Rules.Add": "Tilføj regel",
@@ -124,5 +134,12 @@
   "S.Features.QrHint": "Vis linkets QR-kode i popuppen, så du kan åbne det på telefonen",
   "S.Features.ClearUsage": "Brugshistorik",
   "S.Features.ClearUsageHint": "Bruges til sortering og \"Husk seneste valg\"",
-  "S.Features.ClearUsageButton": "Ryd"
+  "S.Features.ClearUsageButton": "Ryd",
+  "S.Rules.Reopen": "Vælg igen",
+  "S.Rules.ReopenHint": "Huskede websteder åbnes direkte. Hold denne tast nede, når du klikker på et link, for at vælge igen",
+  "S.Rules.ReopenPress": "Tryk på en tast",
+  "S.Rules.ReopenBad": "Tasten kan ikke bruges",
+  "S.Picker.RememberNote": "{0} + klik for at vælge igen",
+  "S.Picker.Remembered": "Husket: åbnes i {0}",
+  "S.Picker.Forget": "Glem"
 }

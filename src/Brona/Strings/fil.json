@@ -26,6 +26,15 @@
   "S.Home.GoDefault": "Gawing default",
   "S.Home.TryIt": "Subukan",
   "S.Home.Preview": "I-preview ang window",
+  "S.Home.HowTo": "Paano gamitin",
+  "S.Home.HowClick": "I-click ang icon ng browser",
+  "S.Home.HowClickHint": "Doon bubukas ang link. Mag-click sa labas ng window para kanselahin",
+  "S.Home.KeyLeft": "Click",
+  "S.Home.HowKeys": "Pindutin ang numero",
+  "S.Home.HowKeysHint": "Sunod sa ayos sa popup ang mga numero. Puwede rin ang arrow keys at Enter",
+  "S.Home.HowPrivate": "Mag-right-click para buksan nang pribado",
+  "S.Home.HowPrivateHint": "O pindutin ang Shift + numero",
+  "S.Home.KeyRight": "Right-click",
   "S.Status.Ready.Title": "Handa na lahat",
   "S.Status.Ready.Desc": "Mag-click ng kahit anong link at lalabas sa gitna ng screen ang pagpili ng browser.",
   "S.Status.Pending.Title": "Isang hakbang pa",
@@ -80,6 +89,7 @@
   "S.Reg.LinkType": "Link ng Brona",
   "S.Reg.HtmlType": "Web page ng Brona",
 
+  "S.Link.Careful": "Baka peke",
   "S.Link.Punycode": "Internasyonal na domain (punycode) - maaaring ginagaya ang ibang site",
   "S.Link.Mixed": "Pinaghalo ng domain ang iba't ibang script - karaniwang taktika sa panggagaya",
   "S.Link.Ip": "Ang address ay mismong IP, hindi pangalan ng website",
@@ -93,7 +103,7 @@
   "S.Qr.TooLong": "Masyadong mahaba ang link na ito para sa QR code",
 
   "S.Rules.Title": "Mga panuntunan",
-  "S.Rules.Hint": "Ang mga link na tumutugma ay direktang bubukas sa napiling browser, walang popup. Ang unang tumutugmang panuntunan ang masusunod. Pindutin nang matagal ang Shift habang nagki-click ng link para laktawan ang mga panuntunan.",
+  "S.Rules.Hint": "Ang mga link na tumutugma ay direktang bubukas sa napiling browser, walang popup. Ang unang tumutugmang panuntunan ang masusunod.",
   "S.Rules.List": "Mga panuntunan mo",
   "S.Rules.Empty": "Wala pang panuntunan. Magdagdag sa ibaba, o lagyan ng tsek ang \"Tandaan ang pinili ko para sa site na ito\" sa popup.",
   "S.Rules.Add": "Magdagdag ng panuntunan",
@@ -124,5 +134,12 @@
   "S.Features.QrHint": "Ipakita ang QR code ng link sa popup para mabuksan sa telepono",
   "S.Features.ClearUsage": "Kasaysayan ng paggamit",
   "S.Features.ClearUsageHint": "Ginagamit sa pagsunud-sunod at sa \"Tandaan ang huling pinili\"",
-  "S.Features.ClearUsageButton": "I-clear"
+  "S.Features.ClearUsageButton": "I-clear",
+  "S.Rules.Reopen": "Pumili ulit",
+  "S.Rules.ReopenHint": "Direktang bubukas ang mga natandaang site. Pindutin nang matagal ang key na ito habang nagki-click ng link para pumili ulit",
+  "S.Rules.ReopenPress": "Pumindot ng key",
+  "S.Rules.ReopenBad": "Hindi puwede iyan",
+  "S.Picker.RememberNote": "{0} + click para pumili ulit",
+  "S.Picker.Remembered": "Natandaan: bubukas sa {0}",
+  "S.Picker.Forget": "Kalimutan"
 }

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+<defs>
+<linearGradient id="a1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="16"><stop offset="0" stop-color="#607CF0" stop-opacity="1"/><stop offset="1" stop-color="#2F47BA" stop-opacity="1"/></linearGradient>
+<radialGradient id="a2" gradientUnits="userSpaceOnUse" cx="4.16" cy="-0.64" r="15.2"><stop stop-color="#fff" stop-opacity="0.1"/><stop offset=".72" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="a3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="16"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="0.3" stop-color="#fff" stop-opacity="0.1"/><stop offset="1" stop-color="#fff" stop-opacity="0.06"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="16" height="16" rx="3.8" fill="url(#a1)"/>
+<rect x="0" y="0" width="16" height="16" rx="3.8" fill="url(#a2)"/>
+<rect x="3" y="3" width="9" height="8" rx="1.6" fill="#fff" fill-opacity=".40"/>
+<path d="M3,5 V4.6 A1.6,1.6 0 0 1 4.6,3 H10.4 A1.6,1.6 0 0 1 12,4.6 V5 Z" fill="#fff" fill-opacity=".62"/>
+<path d="M7.1,7.1L13.967,9.601L11.036,11.036L9.601,13.967Z" fill="#22347F" fill-opacity=".45" stroke="#22347F" stroke-opacity=".45" stroke-width="2" stroke-linejoin="round"/>
+<path d="M7.1,7.1L13.967,9.601L11.036,11.036L9.601,13.967Z" fill="#fff" stroke="#fff" stroke-width=".9" stroke-linejoin="round"/>
+</svg>

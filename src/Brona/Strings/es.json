@@ -26,6 +26,15 @@
   "S.Home.GoDefault": "Establecer como predeterminado",
   "S.Home.TryIt": "Pruébalo",
   "S.Home.Preview": "Vista previa",
+  "S.Home.HowTo": "Cómo se usa",
+  "S.Home.HowClick": "Haz clic en el icono de un navegador",
+  "S.Home.HowClickHint": "El enlace se abre ahí. Haz clic fuera de la ventana para cancelar",
+  "S.Home.KeyLeft": "Clic",
+  "S.Home.HowKeys": "Pulsa un número",
+  "S.Home.HowKeysHint": "Los números siguen el orden de la ventana. También sirven las flechas e Intro",
+  "S.Home.HowPrivate": "Clic derecho para abrir en privado",
+  "S.Home.HowPrivateHint": "O mantén Shift y pulsa un número",
+  "S.Home.KeyRight": "Clic derecho",
   "S.Status.Ready.Title": "Todo listo",
   "S.Status.Ready.Desc": "Haz clic en cualquier enlace y aparecerá un selector de navegador en el centro de la pantalla.",
   "S.Status.Pending.Title": "Falta un paso",
@@ -80,6 +89,7 @@
   "S.Reg.LinkType": "Enlace de Brona",
   "S.Reg.HtmlType": "Página web de Brona",
 
+  "S.Link.Careful": "Puede ser falso",
   "S.Link.Punycode": "Dominio internacional (punycode): puede imitar a otro sitio",
   "S.Link.Mixed": "El dominio mezcla alfabetos distintos: truco habitual para imitar sitios",
   "S.Link.Ip": "La dirección es una IP, no el nombre de un sitio",
@@ -93,7 +103,7 @@
   "S.Qr.TooLong": "Este enlace es demasiado largo para un código QR",
 
   "S.Rules.Title": "Reglas",
-  "S.Rules.Hint": "Los enlaces que coinciden se abren directamente en el navegador elegido, sin ventana emergente. Gana la primera regla que coincida. Mantén Mayús al hacer clic en un enlace para omitir las reglas.",
+  "S.Rules.Hint": "Los enlaces que coinciden se abren directamente en el navegador elegido, sin ventana emergente. Gana la primera regla que coincida.",
   "S.Rules.List": "Tus reglas",
   "S.Rules.Empty": "Aún no hay reglas. Añade una abajo o marca \"Recordar mi elección para este sitio\" en la ventana emergente.",
   "S.Rules.Add": "Añadir una regla",
@@ -124,5 +134,12 @@
   "S.Features.QrHint": "Muestra el código QR del enlace en la ventana emergente para abrirlo en el móvil",
   "S.Features.ClearUsage": "Historial de uso",
   "S.Features.ClearUsageHint": "Se usa para ordenar y para \"Recordar la última elección\"",
-  "S.Features.ClearUsageButton": "Borrar"
+  "S.Features.ClearUsageButton": "Borrar",
+  "S.Rules.Reopen": "Elegir de nuevo",
+  "S.Rules.ReopenHint": "Los sitios recordados se abren directamente. Mantén esta tecla al hacer clic en un enlace para elegir de nuevo",
+  "S.Rules.ReopenPress": "Pulsa una tecla",
+  "S.Rules.ReopenBad": "Esa tecla no sirve",
+  "S.Picker.RememberNote": "{0} + clic para elegir de nuevo",
+  "S.Picker.Remembered": "Recordado: se abre en {0}",
+  "S.Picker.Forget": "Olvidar"
 }

@@ -31,6 +31,15 @@
   "S.Home.TryIt": "试一试",
   "S.Home.Preview": "预览弹窗",
 
+  "S.Home.HowTo": "怎么用",
+  "S.Home.HowClick": "点浏览器图标",
+  "S.Home.HowClickHint": "链接就用它打开；点窗口外面等于取消",
+  "S.Home.KeyLeft": "左键",
+  "S.Home.HowKeys": "按数字键更快",
+  "S.Home.HowKeysHint": "数字就是弹窗里的顺序，也可以用方向键加 Enter",
+  "S.Home.HowPrivate": "右键点图标，无痕打开",
+  "S.Home.HowPrivateHint": "也可以按住 Shift 再按数字键",
+  "S.Home.KeyRight": "右键",
   "S.Status.Ready.Title": "一切就绪",
   "S.Status.Ready.Desc": "点击任意链接，屏幕中央会弹出浏览器选择窗口。",
   "S.Status.Pending.Title": "还差一步",
@@ -61,9 +70,9 @@
   "S.Appearance.IconSizeHint": "浏览器图标的显示尺寸",
   "S.Appearance.PrivateSection": "无痕模式",
   "S.Appearance.PrivateTrigger": "无痕打开方式",
-  "S.Appearance.PrivateTriggerHint": "键盘上按住 Shift 再按数字键始终为无痕打开",
+  "S.Appearance.PrivateTriggerHint": "右键和 Shift + 数字键始终无痕打开，也可增加 Ctrl / Shift + 左键",
   "S.Appearance.ShowPrivateButton": "显示「无痕」按钮",
-  "S.Appearance.ShowPrivateButtonHint": "在每个浏览器下方显示一个无痕小按钮",
+  "S.Appearance.ShowPrivateButtonHint": "默认隐藏；关闭后仍可右键浏览器无痕打开",
   "S.Appearance.LanguageSection": "语言",
   "S.Appearance.Language": "界面语言",
   "S.Appearance.LanguageHint": "切换后立即生效",
@@ -91,6 +100,7 @@
   "S.Reg.LinkType": "Brona 链接",
   "S.Reg.HtmlType": "Brona 网页文件",
 
+  "S.Link.Careful": "可能是假网址",
   "S.Link.Punycode": "国际化域名（punycode），可能仿冒其他网站",
   "S.Link.Mixed": "域名混用了不同文字，是常见的仿冒手法",
   "S.Link.Ip": "地址是纯 IP，而不是网站域名",
@@ -104,7 +114,7 @@
   "S.Qr.TooLong": "链接太长，无法生成二维码",
 
   "S.Rules.Title": "规则",
-  "S.Rules.Hint": "命中规则的链接会直接用指定浏览器打开，不再弹窗。按顺序匹配，第一条命中的生效。点链接时按住 Shift 可跳过规则。",
+  "S.Rules.Hint": "命中规则的链接会直接用指定浏览器打开，不再弹窗。按顺序匹配，第一条命中的生效。",
   "S.Rules.List": "我的规则",
   "S.Rules.Empty": "还没有规则。可以在下方添加，或在弹窗里勾选“记住此网站的选择”。",
   "S.Rules.Add": "添加规则",
@@ -135,5 +145,12 @@
   "S.Features.QrHint": "在弹窗中显示链接的二维码，方便用手机打开",
   "S.Features.ClearUsage": "使用记录",
   "S.Features.ClearUsageHint": "用于排序和“记住上次选择”",
-  "S.Features.ClearUsageButton": "清除"
+  "S.Features.ClearUsageButton": "清除",
+  "S.Rules.Reopen": "重新选择浏览器",
+  "S.Rules.ReopenHint": "记住的网站会直接打开。按住这个键点链接，就会再弹出来让你选",
+  "S.Rules.ReopenPress": "按下想用的键",
+  "S.Rules.ReopenBad": "这个键不能用",
+  "S.Picker.RememberNote": "以后按住 {0} 点链接可重选",
+  "S.Picker.Remembered": "已记住用 {0} 打开",
+  "S.Picker.Forget": "不再记住"
 }

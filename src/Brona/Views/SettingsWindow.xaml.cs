@@ -54,7 +54,7 @@ public partial class SettingsWindow : Window
 
         LoadBrowsers();
         RefreshTexts();
-        ExePathText.Text = Environment.ProcessPath;
+        LocationRow.Hint = Environment.ProcessPath ?? "";
     }
 
     // ================= 窗口外框 =================
@@ -106,6 +106,7 @@ public partial class SettingsWindow : Window
         FillPrivateTriggerBox();
         FillRuleTypeBox();
         RefreshRules();
+        ShowReopenKeys();
     }
 
     private void OnLanguageChanged()
@@ -144,14 +145,17 @@ public partial class SettingsWindow : Window
         bool registered = RegistrationService.IsRegistered();
         bool isDefault = registered && RegistrationService.IsDefault();
 
-        (string brush, string state) = (registered, isDefault) switch
+        // 图标、颜色、底色三样一起表达状态，不只靠颜色
+        (string glyph, string brush, string soft, string state) = (registered, isDefault) switch
         {
-            (true, true) => ("SuccessBrush", "Ready"),
-            (true, false) => ("WarningBrush", "Pending"),
-            _ => ("MutedBrush", "None"),
+            (true, true) => ("\uE73E", "SuccessBrush", "SuccessSoftBrush", "Ready"),
+            (true, false) => ("\uE7BA", "WarningTextBrush", "WarningSoftBrush", "Pending"),
+            _ => ("\uE7E8", "TextTertiaryBrush", "NeutralSoftBrush", "None"),
         };
 
-        StatusDot.Fill = (Brush)FindResource(brush);
+        StatusIcon.Text = glyph;
+        StatusIcon.SetResourceReference(TextBlock.ForegroundProperty, brush);
+        StatusTile.SetResourceReference(Border.BackgroundProperty, soft);
         StatusTitle.Text = Loc.Get($"S.Status.{state}.Title");
         StatusDesc.Text = Loc.Get($"S.Status.{state}.Desc");
 
@@ -448,7 +452,7 @@ public partial class SettingsWindow : Window
         SpacingSlider.Value = AppConfig.DefaultTileSpacing;
         IconSizeSlider.Value = AppConfig.DefaultIconSize;
         _config.PrivateTrigger = PrivateTriggers.RightClick;
-        _config.ShowPrivateButton = true;
+        _config.ShowPrivateButton = false;
         LoadAppearance();
         FillPrivateTriggerBox();
         SaveMine();
@@ -684,6 +688,59 @@ public partial class SettingsWindow : Window
         if (sender is Button { Tag: RuleRow row } && _config.Rules.Remove(row.Rule)) SaveMine();
     }
 
+    // ================= 重新选择的按键 =================
+
+    private KeyCombo _pressed; // 正在填写时，已经按下的键
+
+    private void ShowReopenKeys() => ReopenBox.Text = ReopenCap.Text = KeyCombo.Parse(_config.ReopenKeys).Display;
+
+    private void ReopenBox_Enter(object sender, RoutedEventArgs e)
+    {
+        _pressed = default;
+        ReopenBox.Text = Loc.Get("S.Rules.ReopenPress");
+    }
+
+    private void ReopenBox_Leave(object sender, RoutedEventArgs e) => ShowReopenKeys();
+
+    private void ReopenBox_KeyDown(object sender, KeyEventArgs e)
+    {
+        var key = e.Key == Key.System ? e.SystemKey : e.Key; // 按着 Alt 时，真正的键在 SystemKey 里
+        if (key == Key.Tab) return; // 留给切换焦点
+        e.Handled = true;
+
+        bool modifier = key is >= Key.LeftShift and <= Key.RightAlt;
+        if (key == Key.Escape) LeaveReopenBox();
+        else if (modifier || KeyCombo.IsUsable(key))
+        {
+            var held = Keyboard.Modifiers & (ModifierKeys.Control | ModifierKeys.Alt | ModifierKeys.Shift);
+            _pressed = new KeyCombo(_pressed.Modifiers | held, modifier ? _pressed.Key : key);
+            ReopenBox.Text = _pressed.Display;
+        }
+        else
+        {
+            _pressed = default;
+            ReopenBox.Text = Loc.Get("S.Rules.ReopenBad");
+        }
+    }
+
+    /// <summary>全部松开后才保存，组合键先松哪个都一样</summary>
+    private void ReopenBox_KeyUp(object sender, KeyEventArgs e)
+    {
+        e.Handled = true;
+        if (_pressed == default || Keyboard.Modifiers != ModifierKeys.None) return;
+        if (_pressed.Key != Key.None && Keyboard.IsKeyDown(_pressed.Key)) return;
+        _config.ReopenKeys = _pressed.ToString();
+        SaveMine();
+        LeaveReopenBox();
+    }
+
+    /// <summary>填完就离开这个框，免得之后随手按的键又被记下来</summary>
+    private void LeaveReopenBox()
+    {
+        FocusManager.SetFocusedElement(this, null);
+        Keyboard.ClearFocus();
+    }
+
     // ================= 测试 =================
 
     /// <summary>以真实方式启动一个新实例来预览弹窗</summary>
@@ -694,6 +751,7 @@ public partial class SettingsWindow : Window
         if (!url.Contains("://")) url = "https://" + url;
 
         var psi = new ProcessStartInfo(exe) { UseShellExecute = false };
+        psi.ArgumentList.Add("--preview"); // 记住过的网站也照样弹出
         psi.ArgumentList.Add(url); // 自动正确转义参数
         Process.Start(psi)?.Dispose();
     }

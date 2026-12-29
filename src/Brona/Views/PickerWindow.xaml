@@ -13,27 +13,29 @@
     <Window.Resources>
         <Thickness x:Key="TileMargin">0,0,30,0</Thickness>
         <sys:Double x:Key="TileIconSize">24</sys:Double>
+        <sys:Double x:Key="TilesMaxWidth">640</sys:Double>
+        <Thickness x:Key="TilesMargin">0</Thickness>
         <sys:Double x:Key="TileWidth">76</sys:Double>
         <sys:Double x:Key="TileHeight">64</sys:Double>
-        <Visibility x:Key="PrivateChipVisibility">Visible</Visibility>
+        <Visibility x:Key="PrivateChipVisibility">Collapsed</Visibility>
 
         <!-- 「记住此网站的选择」：不显眼的小复选项，不抢键盘焦点 -->
         <Style x:Key="RememberChip" TargetType="CheckBox">
-            <Setter Property="Foreground" Value="{DynamicResource TextTertiaryBrush}" />
-            <Setter Property="FontSize" Value="11" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+            <Setter Property="FontSize" Value="12" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Focusable" Value="False" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="CheckBox">
                         <StackPanel Orientation="Horizontal" Background="Transparent">
-                            <TextBlock x:Name="Box" FontFamily="{StaticResource IconFont}" Text="&#xE739;" FontSize="12"
-                                       Margin="0,1,6,0" VerticalAlignment="Center" />
+                            <TextBlock x:Name="Box" FontFamily="{StaticResource IconFont}" Text="&#xE739;" FontSize="16"
+                                       Margin="0,0,7,0" VerticalAlignment="Center" />
                             <ContentPresenter VerticalAlignment="Center" />
                         </StackPanel>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+                                <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
                             </Trigger>
                             <Trigger Property="IsChecked" Value="True">
                                 <Setter TargetName="Box" Property="Text" Value="&#xE73A;" />
@@ -69,47 +71,43 @@
             <StackPanel Margin="16,8,8,14">
 
                 <!-- 顶部一行：链接 + 无痕 / 复制 / 设置 / 关闭，可拖动 -->
-                <DockPanel MouseLeftButtonDown="Header_MouseDown" Background="Transparent">
+                <DockPanel x:Name="Header" MouseLeftButtonDown="Header_MouseDown" Background="Transparent">
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="8,0,0,0">
-                        <!-- 二维码：用小图形绘制图标；不抢焦点，保持磁贴的键盘选中状态 -->
-                        <Button x:Name="QrButton" Style="{StaticResource IconButton}" Width="24" Height="24" Focusable="False"
-                                ToolTip="{DynamicResource S.Qr.Tip}" Click="Qr_Click">
-                            <Path Width="11" Height="11" Stretch="Uniform"
-                                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                  Data="F0 M0,0 H5 V5 H0 Z M1.2,1.2 V3.8 H3.8 V1.2 Z M2,2 H3 V3 H2 Z
-                                        M7,0 H12 V5 H7 Z M8.2,1.2 V3.8 H10.8 V1.2 Z M9,2 H10 V3 H9 Z
-                                        M0,7 H5 V12 H0 Z M1.2,8.2 V10.8 H3.8 V8.2 Z M2,9 H3 V10 H2 Z
-                                        M7,7 H9 V9 H7 Z M10,7 H12 V8.5 H10 Z M10,10 H12 V12 H10 Z M7.5,10.5 H9 V12 H7.5 Z" />
-                        </Button>
-                        <Button Style="{StaticResource IconButton}" Width="24" Height="24" FontSize="11"
+                        <!-- 二维码：不抢焦点，保持磁贴的键盘选中状态 -->
+                        <Button x:Name="QrButton" Style="{StaticResource IconButton}" Width="30" Height="28" Focusable="False"
+                                Content="&#xED14;" ToolTip="{DynamicResource S.Qr.Tip}" Click="Qr_Click" />
+                        <Button Style="{StaticResource IconButton}" Width="30" Height="28"
                                 ToolTip="{DynamicResource S.Picker.CopyTip}" Click="Copy_Click">
                             <TextBlock x:Name="CopyIcon" Text="&#xE8C8;" />
                         </Button>
-                        <Button Style="{StaticResource IconButton}" Width="24" Height="24" FontSize="11"
+                        <Button Style="{StaticResource IconButton}" Width="30" Height="28"
                                 Content="&#xE713;" ToolTip="{DynamicResource S.Picker.SettingsTip}" Click="Settings_Click" />
-                        <Button Style="{StaticResource IconButton}" Width="24" Height="24" FontSize="10"
+                        <Button Style="{StaticResource IconButton}" Width="30" Height="28" FontSize="11"
                                 Content="&#xE8BB;" ToolTip="{DynamicResource S.Picker.CancelTip}" Click="Cancel_Click" />
                     </StackPanel>
-                    <TextBlock x:Name="SchemeIcon" FontFamily="{StaticResource IconFont}" FontSize="11"
-                               VerticalAlignment="Center" Margin="2,1,7,0" />
+                    <TextBlock x:Name="SchemeIcon" FontFamily="{StaticResource IconFont}" FontSize="14"
+                               VerticalAlignment="Center" Margin="1,0,7,0" />
                     <!-- 链接安全检查有警告时显示，悬停查看原因；不阻止打开 -->
                     <TextBlock x:Name="WarnIcon" Visibility="Collapsed" Text="&#xE7BA;" FontFamily="{StaticResource IconFont}"
-                               FontSize="12" VerticalAlignment="Center" Margin="0,1,7,0" Cursor="Help"
+                               FontSize="14" VerticalAlignment="Center" Margin="0,0,7,0" Cursor="Help"
                                Foreground="{DynamicResource WarningBrush}" />
-                    <!-- 网址始终从左到右显示，不随界面语言镜像 -->
-                    <TextBlock x:Name="UrlText" TextTrimming="CharacterEllipsis" MaxWidth="360" FlowDirection="LeftToRight"
-                               HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12">
-                        <Run x:Name="HostRun" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" /><Run x:Name="PathRun" Foreground="{DynamicResource TextTertiaryBrush}" />
-                    </TextBlock>
+                    <!-- 网址始终从左到右显示，不随界面语言镜像；域名显示完整，路径只用剩下的位置（见 FitWidth） -->
+                    <StackPanel x:Name="UrlText" Orientation="Horizontal" FlowDirection="LeftToRight"
+                                HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <TextBlock x:Name="HostText" TextTrimming="CharacterEllipsis" MaxWidth="360" FontSize="12.5"
+                                   FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock x:Name="PathText" TextTrimming="CharacterEllipsis" MaxWidth="0" FontSize="12.5"
+                                   Foreground="{DynamicResource TextTertiaryBrush}" />
+                    </StackPanel>
                 </DockPanel>
 
                 <!-- 一排：浏览器磁贴 | 取消 -->
-                <StackPanel Orientation="Horizontal" Margin="0,10,8,0">
+                <StackPanel x:Name="TileRow" Orientation="Horizontal" Margin="0,10,8,0" HorizontalAlignment="Left">
                     <ItemsControl x:Name="BrowserList" Focusable="False">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
-                                <StackPanel Orientation="Horizontal" KeyboardNavigation.DirectionalNavigation="Cycle"
-                                            KeyboardNavigation.TabNavigation="Cycle" />
+                                <WrapPanel MaxWidth="{DynamicResource TilesMaxWidth}" Margin="{DynamicResource TilesMargin}"
+                                           KeyboardNavigation.DirectionalNavigation="Cycle" KeyboardNavigation.TabNavigation="Cycle" />
                             </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
@@ -126,12 +124,12 @@
                                             <Image Source="{Binding Icon}" Width="{DynamicResource TileIconSize}"
                                                    Height="{DynamicResource TileIconSize}"
                                                    RenderOptions.BitmapScalingMode="HighQuality" />
-                                            <TextBlock Text="{Binding ShortName}" Margin="4,6,4,0" FontSize="11"
+                                            <TextBlock Text="{Binding ShortName}" Margin="4,6,4,0" FontSize="12"
                                                        HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"
                                                        Foreground="{DynamicResource TextPrimaryBrush}" />
                                         </StackPanel>
                                         <!-- 数字快捷键角标 -->
-                                        <TextBlock Text="{Binding Shortcut}" FontSize="9" FontWeight="SemiBold" Margin="6,4"
+                                        <TextBlock Text="{Binding Shortcut}" FontSize="10.5" FontWeight="SemiBold" Margin="7,4"
                                                    HorizontalAlignment="Left" VerticalAlignment="Top"
                                                    Foreground="{DynamicResource TextTertiaryBrush}" />
                                     </Grid>
@@ -140,10 +138,11 @@
                                 <Border Visibility="{DynamicResource PrivateChipVisibility}">
                                 <Button x:Name="PrivateChip" Style="{StaticResource GhostButton}" Tag="{Binding}"
                                         Width="{DynamicResource TileWidth}" MinHeight="0" Height="22" Margin="0,6,0,0"
-                                        Padding="0" FontSize="11" Focusable="False"
-                                        ToolTip="{DynamicResource S.Picker.PrivateTip}" Click="PrivateChip_Click">
+                                        Padding="0" FontSize="12" Focusable="False"
+                                        ToolTip="{DynamicResource S.Picker.PrivateTip}" Click="PrivateChip_Click"
+                                        AutomationProperties.Name="{DynamicResource S.Picker.Private}">
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE727;" FontSize="10.5"
+                                        <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE727;" FontSize="12"
                                                    VerticalAlignment="Center" Margin="0,1,5,0" />
                                         <TextBlock Text="{DynamicResource S.Picker.Private}" VerticalAlignment="Center" />
                                     </StackPanel>
@@ -172,11 +171,12 @@
                             Background="{DynamicResource DividerBrush}" />
                     <!-- 取消按钮占满整行高度（磁贴 + 无痕按钮） -->
                     <Button Style="{StaticResource GhostButton}" Width="64" Padding="0"
-                            ToolTip="{DynamicResource S.Picker.CancelTip}" Click="Cancel_Click">
+                            ToolTip="{DynamicResource S.Picker.CancelTip}" Click="Cancel_Click"
+                            AutomationProperties.Name="{DynamicResource S.Common.Cancel}">
                         <StackPanel>
                             <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE711;" FontSize="16"
                                        HorizontalAlignment="Center" />
-                            <TextBlock Text="{DynamicResource S.Common.Cancel}" FontSize="11" Margin="0,7,0,0" HorizontalAlignment="Center" />
+                            <TextBlock Text="{DynamicResource S.Common.Cancel}" FontSize="12" Margin="0,6,0,0" HorizontalAlignment="Center" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
@@ -185,16 +185,34 @@
                 <StackPanel x:Name="QrPanel" Visibility="Collapsed" Margin="0,12,8,0" HorizontalAlignment="Center">
                     <Border Background="White" CornerRadius="8" Padding="0" HorizontalAlignment="Center"
                             BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" Height="170" Width="170">
-                        <Image x:Name="QrImage" Width="168" Height="168" RenderOptions.EdgeMode="Aliased" />
+                        <Image x:Name="QrImage" Width="160" Height="160" RenderOptions.EdgeMode="Aliased" />
                     </Border>
                     <TextBlock x:Name="QrHint" FontSize="11" Margin="0,8,0,0" HorizontalAlignment="Center"
                                TextAlignment="Center" TextWrapping="Wrap" MaxWidth="240"
                                Foreground="{DynamicResource TextTertiaryBrush}" />
                 </StackPanel>
 
-                <!-- 记住此网站的选择：勾选后，下一次点浏览器时添加一条域名规则 -->
-                <CheckBox x:Name="RememberBox" Style="{StaticResource RememberChip}" Visibility="Collapsed"
-                          Margin="0,12,0,0" HorizontalAlignment="Left" Content="{DynamicResource S.Rules.Remember}" />
+                <!-- 底部一行：左边记住选择，右边是可疑链接的提醒，不另外占一行 -->
+                <DockPanel x:Name="BottomRow" Margin="0,0,8,0">
+                    <!-- 记住此网站的选择：勾选后，下一次点浏览器时添加一条域名规则；文字换成以后怎么重新选 -->
+                    <CheckBox x:Name="RememberBox" Style="{StaticResource RememberChip}" Visibility="Collapsed"
+                              Margin="0,12,16,0" Checked="Remember_Changed" Unchecked="Remember_Changed"
+                              AutomationProperties.Name="{Binding Text, ElementName=RememberText}">
+                        <TextBlock x:Name="RememberText" Text="{DynamicResource S.Rules.Remember}" TextTrimming="CharacterEllipsis" />
+                    </CheckBox>
+                    <!-- 已经记住的网站重新弹出时：写明平时用哪个打开，可以取消 -->
+                    <StackPanel x:Name="RememberedPanel" Orientation="Horizontal" Visibility="Collapsed" Margin="0,9,8,-3">
+                        <TextBlock x:Name="RememberedText" MaxWidth="0" FontSize="12" TextTrimming="CharacterEllipsis"
+                                   VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <Button x:Name="ForgetButton" Style="{StaticResource GhostButton}" Content="{DynamicResource S.Picker.Forget}"
+                                Height="22" MinHeight="0" Padding="8,0" Margin="4,0,0,0" FontSize="12" Focusable="False"
+                                Foreground="{DynamicResource AccentBrush}" Click="Forget_Click" />
+                    </StackPanel>
+                    <!-- 仿冒、隐藏真实目的地时显示，全部原因在悬停提示里 -->
+                    <TextBlock x:Name="WarnNote" Visibility="Collapsed" Text="{DynamicResource S.Link.Careful}" FontSize="12" FontWeight="SemiBold"
+                               Margin="0,12,0,0" HorizontalAlignment="Right" VerticalAlignment="Center" Cursor="Help"
+                               Foreground="{DynamicResource WarningTextBrush}" />
+                </DockPanel>
             </StackPanel>
         </Border>
     </Grid>

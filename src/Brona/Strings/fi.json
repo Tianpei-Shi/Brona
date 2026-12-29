@@ -26,6 +26,15 @@
   "S.Home.GoDefault": "Aseta oletukseksi",
   "S.Home.TryIt": "Kokeile",
   "S.Home.Preview": "Esikatsele ikkunaa",
+  "S.Home.HowTo": "Näin käytät",
+  "S.Home.HowClick": "Napsauta selaimen kuvaketta",
+  "S.Home.HowClickHint": "Linkki avautuu siinä. Peruuta napsauttamalla ikkunan ulkopuolella",
+  "S.Home.KeyLeft": "Napsautus",
+  "S.Home.HowKeys": "Paina numeronäppäintä",
+  "S.Home.HowKeysHint": "Numerot vastaavat ikkunan järjestystä. Myös nuolinäppäimet ja Enter toimivat",
+  "S.Home.HowPrivate": "Oikea painike avaa yksityisesti",
+  "S.Home.HowPrivateHint": "Tai pidä Vaihto painettuna ja paina numeronäppäintä",
+  "S.Home.KeyRight": "Oikea painike",
   "S.Status.Ready.Title": "Kaikki valmista",
   "S.Status.Ready.Desc": "Napsauta mitä tahansa linkkiä, niin näytön keskelle avautuu selainvalinta.",
   "S.Status.Pending.Title": "Vielä yksi vaihe",
@@ -80,6 +89,7 @@
   "S.Reg.LinkType": "Brona-linkki",
   "S.Reg.HtmlType": "Brona-verkkosivu",
 
+  "S.Link.Careful": "Voi olla väärennös",
   "S.Link.Punycode": "Kansainvälinen verkkotunnus (punycode) - voi jäljitellä toista sivustoa",
   "S.Link.Mixed": "Verkkotunnuksessa on sekoitettu eri kirjoitusjärjestelmiä - yleinen väärennöstemppu",
   "S.Link.Ip": "Osoite on pelkkä IP-osoite, ei sivuston nimi",
@@ -93,7 +103,7 @@
   "S.Qr.TooLong": "Linkki on liian pitkä QR-koodiksi",
 
   "S.Rules.Title": "Säännöt",
-  "S.Rules.Hint": "Vastaavat linkit avautuvat suoraan valitussa selaimessa ilman ponnahdusikkunaa. Ensimmäinen vastaava sääntö on voimassa. Pidä Vaihto painettuna linkkiä napsauttaessasi ohittaaksesi säännöt.",
+  "S.Rules.Hint": "Vastaavat linkit avautuvat suoraan valitussa selaimessa ilman ponnahdusikkunaa. Ensimmäinen vastaava sääntö on voimassa.",
   "S.Rules.List": "Omat sääntösi",
   "S.Rules.Empty": "Ei vielä sääntöjä. Lisää sääntö alla tai valitse ponnahdusikkunassa \"Muista valintani tälle sivustolle\".",
   "S.Rules.Add": "Lisää sääntö",
@@ -124,5 +134,12 @@
   "S.Features.QrHint": "Näytä linkin QR-koodi ikkunassa, jotta voit avata sen puhelimella",
   "S.Features.ClearUsage": "Käyttöhistoria",
   "S.Features.ClearUsageHint": "Käytetään lajitteluun ja toimintoon \"Muista viimeisin valinta\"",
-  "S.Features.ClearUsageButton": "Tyhjennä"
+  "S.Features.ClearUsageButton": "Tyhjennä",
+  "S.Rules.Reopen": "Valitse uudelleen",
+  "S.Rules.ReopenHint": "Muistetut sivustot avautuvat suoraan. Valitse uudelleen pitämällä tätä näppäintä painettuna, kun napsautat linkkiä",
+  "S.Rules.ReopenPress": "Paina näppäintä",
+  "S.Rules.ReopenBad": "Näppäin ei käy",
+  "S.Picker.RememberNote": "{0} + napsautus: valitse uudelleen",
+  "S.Picker.Remembered": "Muistettu: avautuu selaimessa {0}",
+  "S.Picker.Forget": "Unohda"
 }

@@ -26,6 +26,15 @@
   "S.Home.GoDefault": "Imposta come predefinito",
   "S.Home.TryIt": "Prova",
   "S.Home.Preview": "Anteprima finestra",
+  "S.Home.HowTo": "Come si usa",
+  "S.Home.HowClick": "Fai clic sull'icona di un browser",
+  "S.Home.HowClickHint": "Il link si apre lì. Fai clic fuori dalla finestra per annullare",
+  "S.Home.KeyLeft": "Clic",
+  "S.Home.HowKeys": "Premi un tasto numerico",
+  "S.Home.HowKeysHint": "I numeri seguono l'ordine nel popup. Funzionano anche le frecce e Invio",
+  "S.Home.HowPrivate": "Clic destro per aprire in privato",
+  "S.Home.HowPrivateHint": "Oppure tieni premuto Maiusc e premi un numero",
+  "S.Home.KeyRight": "Clic destro",
   "S.Status.Ready.Title": "Tutto pronto",
   "S.Status.Ready.Desc": "Fai clic su un link e al centro dello schermo apparirà la scelta del browser.",
   "S.Status.Pending.Title": "Ancora un passo",
@@ -80,6 +89,7 @@
   "S.Reg.LinkType": "Link Brona",
   "S.Reg.HtmlType": "Pagina web Brona",
 
+  "S.Link.Careful": "Link sospetto",
   "S.Link.Punycode": "Dominio internazionale (punycode): potrebbe imitare un altro sito",
   "S.Link.Mixed": "Il dominio mescola alfabeti diversi: trucco comune per imitare i siti",
   "S.Link.Ip": "L'indirizzo è un IP, non il nome di un sito",
@@ -93,7 +103,7 @@
   "S.Qr.TooLong": "Questo link è troppo lungo per un codice QR",
 
   "S.Rules.Title": "Regole",
-  "S.Rules.Hint": "I link corrispondenti si aprono direttamente nel browser scelto, senza popup. Vince la prima regola corrispondente. Tieni premuto Maiusc mentre clicchi un link per saltare le regole.",
+  "S.Rules.Hint": "I link corrispondenti si aprono direttamente nel browser scelto, senza popup. Vince la prima regola corrispondente.",
   "S.Rules.List": "Le tue regole",
   "S.Rules.Empty": "Nessuna regola. Aggiungine una qui sotto o seleziona \"Ricorda la mia scelta per questo sito\" nel popup.",
   "S.Rules.Add": "Aggiungi una regola",
@@ -124,5 +134,12 @@
   "S.Features.QrHint": "Mostra il codice QR del link nel popup per aprirlo sul telefono",
   "S.Features.ClearUsage": "Cronologia di utilizzo",
   "S.Features.ClearUsageHint": "Usata per l'ordinamento e per \"Ricorda l'ultima scelta\"",
-  "S.Features.ClearUsageButton": "Cancella"
+  "S.Features.ClearUsageButton": "Cancella",
+  "S.Rules.Reopen": "Scegli di nuovo",
+  "S.Rules.ReopenHint": "I siti ricordati si aprono direttamente. Tieni premuto questo tasto mentre clicchi un link per scegliere di nuovo",
+  "S.Rules.ReopenPress": "Premi un tasto",
+  "S.Rules.ReopenBad": "Tasto non valido",
+  "S.Picker.RememberNote": "{0} + clic per scegliere di nuovo",
+  "S.Picker.Remembered": "Ricordato: si apre in {0}",
+  "S.Picker.Forget": "Dimentica"
 }

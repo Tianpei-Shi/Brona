@@ -26,6 +26,15 @@
   "S.Home.GoDefault": "تعيين كافتراضي",
   "S.Home.TryIt": "جرّبه",
   "S.Home.Preview": "معاينة النافذة",
+  "S.Home.HowTo": "طريقة الاستخدام",
+  "S.Home.HowClick": "انقر أيقونة متصفح",
+  "S.Home.HowClickHint": "يُفتح الرابط فيه. انقر خارج النافذة للإلغاء",
+  "S.Home.KeyLeft": "نقرة",
+  "S.Home.HowKeys": "اضغط مفتاح رقم",
+  "S.Home.HowKeysHint": "الأرقام بترتيب المتصفحات في النافذة. تعمل أيضًا مفاتيح الأسهم و Enter",
+  "S.Home.HowPrivate": "النقرة اليمنى تفتح نافذة خاصة",
+  "S.Home.HowPrivateHint": "أو اضغط مع الاستمرار على Shift ثم اضغط رقمًا",
+  "S.Home.KeyRight": "نقرة يمنى",
   "S.Status.Ready.Title": "كل شيء جاهز",
   "S.Status.Ready.Desc": "انقر أي رابط وستظهر نافذة اختيار المتصفح في وسط الشاشة.",
   "S.Status.Pending.Title": "خطوة أخيرة",
@@ -80,6 +89,7 @@
   "S.Reg.LinkType": "رابط Brona",
   "S.Reg.HtmlType": "صفحة ويب Brona",
 
+  "S.Link.Careful": "قد يكون مزيفًا",
   "S.Link.Punycode": "نطاق دولي (punycode) - قد ينتحل موقعًا آخر",
   "S.Link.Mixed": "يخلط النطاق بين أنظمة كتابة مختلفة - حيلة شائعة للتقليد",
   "S.Link.Ip": "العنوان رقم IP وليس اسم موقع",
@@ -93,7 +103,7 @@
   "S.Qr.TooLong": "هذا الرابط أطول من أن يُحوَّل إلى رمز QR",
 
   "S.Rules.Title": "القواعد",
-  "S.Rules.Hint": "تُفتح الروابط المطابقة مباشرة في المتصفح المحدد دون نافذة منبثقة. تُطبَّق أول قاعدة مطابقة. اضغط Shift أثناء النقر على الرابط لتجاوز القواعد.",
+  "S.Rules.Hint": "تُفتح الروابط المطابقة مباشرة في المتصفح المحدد دون نافذة منبثقة. تُطبَّق أول قاعدة مطابقة.",
   "S.Rules.List": "قواعدي",
   "S.Rules.Empty": "لا توجد قواعد بعد. أضف قاعدة أدناه أو فعّل \"تذكّر اختياري لهذا الموقع\" في النافذة المنبثقة.",
   "S.Rules.Add": "إضافة قاعدة",
@@ -124,5 +134,12 @@
   "S.Features.QrHint": "اعرض رمز QR للرابط في النافذة لفتحه على هاتفك",
   "S.Features.ClearUsage": "سجل الاستخدام",
   "S.Features.ClearUsageHint": "يُستخدم للترتيب ولميزة \"تذكّر آخر اختيار\"",
-  "S.Features.ClearUsageButton": "مسح"
+  "S.Features.ClearUsageButton": "مسح",
+  "S.Rules.Reopen": "إعادة الاختيار",
+  "S.Rules.ReopenHint": "المواقع التي تم تذكّرها تُفتح مباشرة. اضغط هذا المفتاح مع الاستمرار أثناء النقر على رابط لتختار من جديد",
+  "S.Rules.ReopenPress": "اضغط المفتاح المطلوب",
+  "S.Rules.ReopenBad": "مفتاح غير صالح",
+  "S.Picker.RememberNote": "{0} + نقرة لإعادة الاختيار",
+  "S.Picker.Remembered": "تم التذكّر: يُفتح في {0}",
+  "S.Picker.Forget": "إلغاء التذكّر"
 }
